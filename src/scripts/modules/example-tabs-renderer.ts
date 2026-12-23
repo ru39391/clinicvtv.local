@@ -26,8 +26,8 @@ class ExampleTabsRenderer<T extends TCommonData> extends TabsRenderer<T> {
     rows.forEach(row => row.classList.remove(STATE_MOD.active));
   }
 
-  renderFeatureItem(str: string): HTMLElement {
-    const featureRow = document.createElement('p');
+  renderFeatureItem(str: string, tag: string = 'p'): HTMLElement {
+    const featureRow = document.createElement(tag);
 
     featureRow.textContent = str;
     return featureRow;
@@ -43,20 +43,36 @@ class ExampleTabsRenderer<T extends TCommonData> extends TabsRenderer<T> {
       thumb_after: img_after?.thumb || ''
     };
     const row = Utils.parseData({
-      data: { id, classMod: index === 0 ? " is-active" : "", webp_before, thumb_before, webp_after, thumb_after },
+      // TODO: дополнить модель объекта
+      data: {
+        id,
+        classMod: index === 0 ? " is-active" : "",
+        webp_before,
+        thumb_before,
+        webp_after,
+        thumb_after,
+        title: "Восстановление передних зубов",
+        name,
+        intro: `Доктор ${introtext}`,
+        term: "2 визита"
+      },
       tpl: this.itemRow as Template,
       rowSel: this.itemSel
     }) as HTMLElement;
     const rowContent = row?.querySelector(this.itemContentSel) as HTMLElement;
+    /*
     const { start } = rowContent.dataset;
-
-    [name, `${start} ${introtext}`, desc].forEach(str => {
-      const feature = this.renderFeatureItem(str || '');
+    [name, `${start} ${introtext}`, "2 визита"].forEach(str => {
+      const feature = this.renderFeatureItem(str || '', 'div');
 
       if(!feature) return;
 
       rowContent.append(feature as HTMLElement);
     });
+    */
+    const content = this.renderFeatureItem(desc || '');
+
+    rowContent.append(content as HTMLElement);
 
     return row as HTMLElement;
   }

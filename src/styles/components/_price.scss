@@ -2,28 +2,30 @@
 
 .price {
   @extend %d-flex-column;
-  gap: 5px 0;
-
-  @media #{$breakpoint-up-md} {
-    gap: 12px 0;
-  }
+  @include offset(0 auto 18px,10px 26px);
+	max-width: 780px;
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	background: var(--color-white);
 }
 
 .price__row {
-  @include fs-lh(var(--font-size-xs),var(--line-height-sm));
+  @include py(16px);
+  @include border(0 0 1px,var(--line));
   display: grid;
   grid-template-columns: repeat(2, minmax(min-content,auto));
-  font-weight: var(--fw-light);
+  font-size: 1.02rem;
   color: var(--color-black);
 
-  @media #{$breakpoint-up-md} {
-    font-size: var(--font-size-body);
-    font-weight: var(--fw-normal);
-    grid-template-columns: repeat(2, minmax(min-content,50%));
+  &:last-child {
+    border: 0;
   }
 }
 
 .price__row-value {
   padding: 0 10px;
-  text-align: center;
+  text-align: right;
+  white-space: nowrap;
+  font-weight: var(--fw-bold);
+  color: var(--blue-deep);
 }

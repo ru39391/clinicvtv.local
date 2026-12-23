@@ -14,7 +14,7 @@ html {
 
 body {
   @extend %d-flex-column;
-  @include fs-lh(var(--font-size-body),1);
+  @include fs-lh(var(--font-size-body),1.55);
   font-family: var(--font-family-body);
   color: var(--color-basic);
   background-color: var(--color-light-blue);
@@ -22,13 +22,8 @@ body {
 }
 
 .container {
-  @include px(10px);
   @include mx(auto);
-  max-width: 1310px;
-
-  @media #{$breakpoint-up-sm} {
-    @include px(15px);
-  }
+  width: min(1180px, 92%);
 }
 
 .ta-center {
@@ -70,4 +65,10 @@ body {
   @media #{$breakpoint-up-sm} {
     overflow: auto;
   }
+}
+
+.disclaimer {
+	font-size: .9rem;
+	text-align: center;
+	color: var(--muted);
 }

@@ -22,7 +22,7 @@ export const handleSlider = (sel: string): Swiper => new Swiper(sel, {
 export const handleCarousel = (sel: string): Swiper => new Swiper(sel, {
   modules: [Pagination],
   loop: false,
-  slidesPerView: "auto",
+  slidesPerView: 3,//"auto",
   spaceBetween: 0,
   grabCursor: true,
   pagination: {

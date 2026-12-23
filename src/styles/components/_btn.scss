@@ -28,25 +28,19 @@
 
 .btn-toggler {
   @include border(2px,var(--color-grey));
-  @include fs-lh(var(--font-size-xs),var(--line-height-sm));
-  font-weight: var(--fw-light);
-  padding: 5px 10px;
+  font-weight: var(--fw-semibold);
+  padding: .55em 1.1em;
   border-radius: 30px;
   transition: all .3s ease;
-  background-color: var(--color-light-blue);
+  background-color: var(--color-white);
 
   &.btn-toggler_bg_white {
-    background-color: var(--color-white);
+    //background-color: var(--color-white);
   }
 
   &.is-active {
-    background-color: var(--color-grey);
-  }
-
-  @media #{$breakpoint-up-md} {
-    @include fs-lh(var(--font-size-body),var(--line-height-body));
-    font-weight: var(--fw-normal);
-    padding: 10px 25px;
-    text-align: left;
+    color: var(--color-white);
+    border-color: var(--blue);
+    background-color: var(--blue);
   }
 }

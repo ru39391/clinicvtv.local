@@ -12,12 +12,18 @@
 				<img class="img-cover" src="{{ thumb_before }}" alt="{{ desc }}"/>
 			</picture>
 		</div>
-		<div class="examples-item__footer">
-			<div class="examples-item__togglers">
-				<button class="examples-item__btn js-show-example is-active" data-target="js-example-{{ id }}" data-close="js-close-example-{{ id }}" type="button">после</button>
-				<button class="examples-item__btn js-close-example-{{ id }}" type="button">до</button>
-			</div>
+		<div class="examples-item__wrapper">
+			<div class="examples-item__title">{{ title }}</div>
+			<div class="examples-item__meta">
+        <span>{{ name }}</span>
+        <span>{{ intro }}</span>
+        <span>{{ term }}</span>
+      </div>
 			<div class="examples-item__content js-item-content" data-start="Доктор"></div>
+		</div>
+		<div class="examples-item__togglers">
+      <button class="examples-item__btn js-show-example is-active" data-target="js-example-{{ id }}" data-close="js-close-example-{{ id }}" type="button">после</button>
+      <button class="examples-item__btn js-close-example-{{ id }}" type="button">до</button>
 		</div>
 	</div>
 </div>

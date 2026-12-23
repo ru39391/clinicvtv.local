@@ -1,5 +1,5 @@
 <div class="wrapper">
-<div class="wrapper__inner container">
+<div class="wrapper__inner"><div style="display:none;">
   <header class="header">
     <div class="header__logo">
       <a class="logo" href="/"><img src="src/assets/icons/logo-icon.svg" alt="" /></a>
@@ -540,56 +540,61 @@
       <div class="tab-content js-tab-content" data-href="testimonials"></div>
     </div>
 
-    <div class="section section_bg_white js-example-tabs">
-      <div class="section-title">Примеры работ</div>
-      <div class="tab-nav tab-nav_type_row js-tab-nav">
-        {% for item in [
-          { id: '12', name: 'Лечение зубов (терапия)' },
-          { id: '13', name: 'Протезирование зубов' },
-          { id: '14', name: 'Исправление прикуса' },
-          { id: '15', name: 'Имплантация' },
-          { id: '16', name: 'Детская стоматология' }
-        ] %}
-          <button
-            class="btn-toggler js-tabs-link"
-            data-action="examples?spec_id=48"
-            data-id="{{ item.id }}"
-            data-pane="examples-tab-{{ item.id }}"
-            type="button"
-          >
-            {{ item.name }}
-          </button>
-        {% endfor %}
-      </div>
-      <div class="tab-content js-tab-content"></div>
     </div>
 
-    <div class="section">
+    <div class="section section_bg_alt js-example-tabs">
+      <div class="container">
+        <div class="section-title section-title_mb_none">Примеры работ</div>
+        <div class="section-desc">Результаты лечения: сравнение «до» и «после» и краткое описание работы. Часть фотографий заменена заглушками.</div>
+        <div class="tab-nav tab-nav_type_row js-tab-nav">
+          {% for item in [
+            { id: '12', name: 'Лечение зубов (терапия)' },
+            { id: '13', name: 'Протезирование зубов' },
+            { id: '14', name: 'Исправление прикуса' },
+            { id: '15', name: 'Имплантация' },
+            { id: '16', name: 'Детская стоматология' }
+          ] %}
+            <button
+              class="btn-toggler js-tabs-link"
+              data-action="examples?spec_id=48"
+              data-id="{{ item.id }}"
+              data-pane="examples-tab-{{ item.id }}"
+              type="button"
+            >
+              {{ item.name }}
+            </button>
+          {% endfor %}
+        </div>
+        <div class="tab-content js-tab-content"></div>
+      </div>
+    </div>
+
+    <div class="section container">
       <div class="section-title">Почему пациенты выбирают нас</div>
       <div class="features-wrapper">
         <div class="feature">
-          <div class="feature__icon"><img class="img-fluid" src="src/assets/icons/tooth-icon.svg" alt="" /></div>
+          <div class="feature__icon feature__icon_rounded"><img class="img-fluid" src="src/assets/icons/tooth-icon.svg" alt="" /></div>
           <div class="feature__desc">Понятный план лечения без лишних процедур</div>
         </div>
         <div class="feature">
-          <div class="feature__icon"><img class="img-fluid" src="src/assets/icons/cross-icon.svg" alt="" /></div>
+          <div class="feature__icon feature__icon_rounded"><img class="img-fluid" src="src/assets/icons/cross-icon.svg" alt="" /></div>
           <div class="feature__desc">Опытные врачи и сопровождение пациентов</div>
         </div>
         <div class="feature">
-          <div class="feature__icon"><img class="img-fluid" src="src/assets/icons/pills-icon.svg" alt="" /></div>
+          <div class="feature__icon feature__icon_rounded"><img class="img-fluid" src="src/assets/icons/pills-icon.svg" alt="" /></div>
           <div class="feature__desc">Современные материалы и методы лечения</div>
         </div>
         <div class="feature">
-          <div class="feature__icon"><img class="img-fluid" src="src/assets/icons/heart-icon.svg" alt="" /></div>
+          <div class="feature__icon feature__icon_rounded"><img class="img-fluid" src="src/assets/icons/heart-icon.svg" alt="" /></div>
           <div class="feature__desc">Внимательное отношение и спокойная атмосфера</div>
         </div>
       </div>
     </div>
 
-    <div class="section">
-      <div class="section-title">Прейскурант</div>
-      <div class="tab-section js-price-tabs">
-        <div class="tab-nav js-tab-nav">
+    <div class="section container js-price-tabs">
+      <div class="section-title section-title_mb_none">Стоимость</div>
+      <div class="section-desc">Ориентировочные цены. Точную стоимость врач назовёт после осмотра.</div>
+        <div class="tab-nav tab-nav_type_row js-tab-nav">
           {% for item in [
             { id: '12', name: 'Ортодонтия' },
             { id: '13', name: 'Хирургия и имплантология' },
@@ -622,7 +627,7 @@
           </div>
           #}
         </div>
-      </div>
+        <div class="disclaimer">Цены примерные и не являются офертой. Уточняйте по телефону.</div>
     </div>
 
     <div class="js-gallery-wrapper"></div>

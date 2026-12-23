@@ -40,6 +40,11 @@
   margin-right: $mr;
 }
 
+@mixin my($mt, $mb: $mt) {
+  margin-top: $mt;
+  margin-bottom: $mb;
+}
+
 @mixin px($pl, $pr: $pl) {
   padding-left: $pl;
   padding-right: $pr;

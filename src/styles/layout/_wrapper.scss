@@ -1,13 +1,5 @@
 @use "../utils/helpers" as *;
 
-body {
-  @media #{$breakpoint-up-lg} {
-    background-image: url('#{$assets}/icons/tree-icon.svg');
-    background-repeat: no-repeat;
-    background-position: 350% 450px;
-  }
-}
-
 .wrapper {
   flex-grow: 1;
 

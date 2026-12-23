@@ -1,12 +1,12 @@
 :root {
-  --font-family-body: 'Noto Sans', sans-serif;
-  --font-family-title: 'Noto Sans Display Condensed', sans-serif;
+  --font-family-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-family-title: var(--font-family-body);
 
   --font-size-xxl: 52px;
   --font-size-xl: 34px;
   --font-size-lg: 24px;
   --font-size-md: 20px;
-  --font-size-body: 18px;
+  --font-size-body: 17px;
   --font-size-sm: 16px;
   --font-size-xs: 14px;
   --font-size-xxs: 12px;
@@ -18,19 +18,31 @@
   --fw-bold: 700;
 
   --line-height-xl: 54px;
-  --line-height-lg: 36px;
+  --line-height-lg: 36px;// 1.2
   --line-height-body: 24px;
   --line-height-sm: 18px;
   --line-height-xs: 16px;
 
+  --blue: #1f6fb2;
+  --blue-deep: #0f3557;
+  --blue-ink: #17283d;
+  --bg: #eef4f9;
+  --alt: #e3edf6;
+  --muted: #5b6b7d;
+  --line: #dbe5ef;
+  --max-blue: #1b74b6;
+
   --color-white: #ffffff;
   --color-black: #000000;
-  --color-basic: #323232;
+  --color-basic: var(--blue-ink);
   --color-dark: #414042;
-  --color-grey: #A8C8D6;
+  --color-grey: var(--line);
   --color-primary: #1B74B6;
   --color-secondary: #0072BC;
   --color-danger: #f00;
-  --color-light-blue: #EFF4F9;
+  --color-light-blue: var(--bg);
   --color-transp: rgba(0,0,0,0);
+
+  --radius: 18px;
+  --shadow: 0 10px 30px rgba(15, 53, 87, 0.08);
 }
