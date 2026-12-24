@@ -27,7 +27,7 @@
 }
 
 %section-title {
-  @include fs-lh(clamp(1.7rem, 3vw, 2.3rem),1.2);
+  @include fs-lh(clamp(1.7rem, 3vw, 2.3rem),var(--line-height-md));
   font-weight: var(--fw-bold);
 }
 

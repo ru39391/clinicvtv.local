@@ -13,17 +13,21 @@ class ExampleTabsRenderer<T extends TCommonData> extends TabsRenderer<T> {
     super(options);
   }
 
-  handleRowHoverEvent(event: Event) {
-    const { id } = { id: this.tabData?.id };
-    const pane = this.panes.find(({ dataset }) => dataset.id === id);
+  setPosProperty(item: HTMLElement, value: string = "50") {
+    if(!item) return;
 
-    if(!pane) return;
+    item.style.setProperty("--pos", `${value}%`);
+  }
 
-    const target = event.target as HTMLElement;
-    const rows = Array.from(pane.querySelectorAll(this.itemSel)).filter(row => row !== target);
+  handleRowChangeEvent(event: InputEvent) {
+    const { target } = event;
+    const handler = target as HTMLInputElement;
 
-    target.classList.add(STATE_MOD.active);
-    rows.forEach(row => row.classList.remove(STATE_MOD.active));
+    if(!handler) return;
+
+    const item = handler.closest(this.itemSel);
+
+    this.setPosProperty(item as HTMLElement, handler.value);
   }
 
   renderFeatureItem(str: string, tag: string = 'p'): HTMLElement {
@@ -42,6 +46,11 @@ class ExampleTabsRenderer<T extends TCommonData> extends TabsRenderer<T> {
       webp_after: img_after?.webp || '',
       thumb_after: img_after?.thumb || ''
     };
+    const intro = introtext?.split(' ').reduce((acc, str, index) => {
+      const value = index === 0 ? str : `${str[0]}.`;
+
+      return `${acc} ${value}`;
+    }, '');
     const row = Utils.parseData({
       // TODO: дополнить модель объекта
       data: {
@@ -53,26 +62,19 @@ class ExampleTabsRenderer<T extends TCommonData> extends TabsRenderer<T> {
         thumb_after,
         title: "Восстановление передних зубов",
         name,
-        intro: `Доктор ${introtext}`,
+        intro,
         term: "2 визита"
       },
       tpl: this.itemRow as Template,
       rowSel: this.itemSel
     }) as HTMLElement;
     const rowContent = row?.querySelector(this.itemContentSel) as HTMLElement;
-    /*
-    const { start } = rowContent.dataset;
-    [name, `${start} ${introtext}`, "2 визита"].forEach(str => {
-      const feature = this.renderFeatureItem(str || '', 'div');
 
-      if(!feature) return;
+    if(desc) {
+      const content = this.renderFeatureItem(desc || '');
 
-      rowContent.append(feature as HTMLElement);
-    });
-    */
-    const content = this.renderFeatureItem(desc || '');
-
-    rowContent.append(content as HTMLElement);
+      rowContent.append(content as HTMLElement);
+    }
 
     return row as HTMLElement;
   }
@@ -93,7 +95,10 @@ class ExampleTabsRenderer<T extends TCommonData> extends TabsRenderer<T> {
 
       if(!row) return;
 
-      row.addEventListener('mouseenter', this.handleRowHoverEvent.bind(this));
+      const rangeHandler = row.querySelector(this.featureSel) as HTMLInputElement;
+
+      rangeHandler.addEventListener('input', this.handleRowChangeEvent.bind(this));
+      this.setPosProperty(row);
 
       itemHolder?.append(row);
     });

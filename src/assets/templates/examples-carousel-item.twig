@@ -1,29 +1,31 @@
 <div class="examples-slide swiper-slide w-auto js-item{{ classMod }}">
 	<div class="examples-item js-example-{{ id }}">
-		<picture>
-			<source type="image/webp" srcset="{{ webp_after }}"/>
-			<source type="image/jpeg" srcset="{{ thumb_after }}"/>
-			<img class="img-cover" src="{{ thumb_after }}" alt="{{ desc }}"/>
-		</picture>
-		<div class="examples-item__pic">
-			<picture>
-				<source type="image/webp" srcset="{{ webp_before }}"/>
-				<source type="image/jpeg" srcset="{{ thumb_before }}"/>
-				<img class="img-cover" src="{{ thumb_before }}" alt="{{ desc }}"/>
-			</picture>
+		<div class="examples-item__header">
+      <div class="examples-item__togglers">
+        <span class="examples-item__btn">до</span>
+        <span class="examples-item__btn">после</span>
+      </div>
+      <picture class="examples-item__pic">
+        <source type="image/webp" srcset="https://39391.ru/{{ webp_before }}"/>
+        <source type="image/jpeg" srcset="https://39391.ru/{{ thumb_before }}"/>
+        <img class="img-cover" src="https://39391.ru/{{ thumb_before }}" alt="{{ desc }}"/>
+      </picture>
+      <picture class="examples-item__pic examples-item__pic_type_after">
+        <source type="image/webp" srcset="https://39391.ru/{{ webp_after }}"/>
+        <source type="image/jpeg" srcset="https://39391.ru/{{ thumb_after }}"/>
+        <img class="img-cover" src="https://39391.ru/{{ thumb_after }}" alt="{{ desc }}"/>
+      </picture>
+      <div class="examples-item__handler"></div>
+      <input class="examples-item__range js-item-feature" type="range" min="0" max="100" value="50" aria-label="Сравнить до и после" />
 		</div>
 		<div class="examples-item__wrapper">
 			<div class="examples-item__title">{{ title }}</div>
-			<div class="examples-item__meta">
-        <span>{{ name }}</span>
-        <span>{{ intro }}</span>
-        <span>{{ term }}</span>
-      </div>
-			<div class="examples-item__content js-item-content" data-start="Доктор"></div>
-		</div>
-		<div class="examples-item__togglers">
-      <button class="examples-item__btn js-show-example is-active" data-target="js-example-{{ id }}" data-close="js-close-example-{{ id }}" type="button">после</button>
-      <button class="examples-item__btn js-close-example-{{ id }}" type="button">до</button>
+			<ul class="examples-item__meta">
+        {% if name %}<li>{{ name }}</li>{% endif %}
+        {% if intro %}<li>Доктор {{ intro }}</li>{% endif %}
+        {% if term %}<li>{{ term }}</li>{% endif %}
+      </ul>
+			<div class="examples-item__content js-item-content"></div>
 		</div>
 	</div>
 </div>

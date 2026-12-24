@@ -34,13 +34,20 @@
   transition: all .3s ease;
   background-color: var(--color-white);
 
-  &.btn-toggler_bg_white {
-    //background-color: var(--color-white);
-  }
-
   &.is-active {
     color: var(--color-white);
     border-color: var(--blue);
     background-color: var(--blue);
+  }
+
+  &.btn-toggler_bg_dark {
+    &:hover {
+      border-color: var(--blue);
+    }
+
+    &.is-active {
+      border-color: var(--blue-deep);
+      background-color: var(--blue-deep);
+    }
   }
 }

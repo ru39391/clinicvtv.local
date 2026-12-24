@@ -1,16 +1,72 @@
 @use "../utils/helpers" as *;
 
 .examples-item {
-  border-radius: 20px;
-  position: relative;
+  height: 100%;
   overflow: hidden;
   color: var(--muted);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+	background-color: var(--color-white);
+}
+
+.examples-item__header {
+  position: relative;
+	aspect-ratio: 2 / 1;
+}
+
+.examples-item__handler {
+  @include before;
+  @include pos(0,var(--pos));
+  @include wh(3px,100%);
+	pointer-events: none;
+	margin-left: -1.5px;
+	z-index: 1;
+	box-shadow: 0 0 10px rgba(0,0,0,.35);
+	background-color: var(--color-white);
+
+  &:before {
+    @include pos(50%);
+    @include wh(38px);
+    border-radius: 50%;
+    transform: translate(-50%,-50%);
+    box-shadow: 0 4px 14px rgba(0,0,0,.25);
+    background: var(--color-white);
+  }
+}
+
+.examples-item__range {
+  @include zi(3);
+  @include pos(0);
+  @include wh(100%);
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.examples-item__title {
+  @include fs-lh(1.1rem,var(--line-height-md));
+  font-weight: var(--fw-bold);
+	color: var(--blue-deep);
+}
+
+.examples-item__meta {
+  @extend %d-flex-wrap;
+  font-size: .9rem;
+  font-weight: var(--fw-semibold);
+	gap: 6px 14px;
+	color: var(--blue);
+}
+
+.examples-item__content {
+  font-size: .97rem;
 }
 
 .examples-item__pic {
   @include pos(0);
-  //@include wh(100%);
-  transition: all .3s ease;
+  @include wh(100%);
+
+  &.examples-item__pic_type_after {
+    clip-path: inset(0 0 0 var(--pos));
+  }
 }
 
 .examples-item__wrapper {
@@ -18,36 +74,24 @@
   padding: 20px 22px 24px;
   flex: 1;
   gap: 10px;
-  background-color: var(--color-white);
 }
 
 .examples-item__togglers {
-  @extend %d-flex-column;
-  @include border(0 2px 0 0,var(--color-white));
-  justify-content: space-around;
-  padding: 0 10px 0 0;
-  gap: 5px 0;
-
-  display: none;
+  @extend %d-flex-ai-center;
+  @include zi(2);
+  @include pos(0);
+  width: 100%;
+  padding: 14px;
+  justify-content: space-between;
+  pointer-events: none
 }
 
 .examples-item__btn {
-  @include fs-lh(var(--font-size-xs),var(--line-height-sm));
-  @include border(1px,var(--color-grey));
-  padding: 5px 10px;
-  color: var(--color-grey);
-  font-weight: var(--fw-light);
-  border-radius: 20px;
-  transition: all .3s ease;
-
-  @media #{$breakpoint-up-md} {
-    @include px(15px);
-    font-size: var(--font-size-body);
-    font-weight: var(--fw-medium);
-  }
-
-  &.is-active {
-    color: var(--color-basic);
-    background-color: var(--color-grey);
-  }
+	font-size: .8rem;
+  font-weight: var(--fw-bold);
+  text-transform: capitalize;
+  color: var(--color-white);
+	padding: 4px 12px;
+	border-radius: 999px;
+	background: rgba(15, 53, 87, .85);
 }
