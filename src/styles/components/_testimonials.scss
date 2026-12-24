@@ -30,14 +30,14 @@
   @extend %d-flex-column;
   gap: 15px 0;
   height: 100%;
-  max-width: 272px;
+  //max-width: 272px;
   padding: 30px 20px;
   border-radius: 20px;
   color: var(--color-black);
   background-color: var(--color-white);
 
   @media #{$breakpoint-up-md} {
-    max-width: 390px;
+    //max-width: 390px;
   }
 
   &.is-active {

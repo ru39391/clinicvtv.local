@@ -19,25 +19,30 @@ export const handleSlider = (sel: string): Swiper => new Swiper(sel, {
   },
 });
 
-export const handleCarousel = (sel: string): Swiper => new Swiper(sel, {
-  modules: [Pagination],
-  loop: false,
-  slidesPerView: 3,//"auto",
-  spaceBetween: 0,
-  grabCursor: true,
-  pagination: {
-    el: ".swiper-pagination",
-    clickable: true,
-    bulletActiveClass: "is-active"
-  },
-});
+export const handleCarousel = (item: HTMLElement): Swiper => {
+  const dataset = item ? item.dataset : null;
+  const slidesPerView = dataset ? Number(dataset.slidesCounter) : "auto";
+
+  return new Swiper(item, {
+    modules: [Pagination],
+    loop: false,
+    slidesPerView,
+    spaceBetween: 0,
+    grabCursor: true,
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: true,
+      bulletActiveClass: "is-active"
+    },
+  });
+};
 
 export const initSlides = ({ sliderSel, carouselSel }: Record<string, string>) => {
   const sliderItems = Array.from(document.querySelectorAll(sliderSel));
-  const carouselItems = Array.from(document.querySelectorAll(carouselSel));
+  const carouselItems: HTMLElement[] = Array.from(document.querySelectorAll(carouselSel));
 
   const slider: Swiper[] = sliderItems.map(() => handleSlider(sliderSel));
-  const carousel: Swiper[] = carouselItems.map(() => handleCarousel(carouselSel));
+  const carousel: Swiper[] = carouselItems.map((item) => handleCarousel(item));
 
   return {
     carousel,

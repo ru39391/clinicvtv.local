@@ -84,7 +84,7 @@ const initApp = () => {
       { action, id }: Record<'action' | 'id', string>
     ) => await apiHandler.fetch<TTeamItemData[]>(`/${action}/${id}`),
     handlePane: (pane) => {
-      const paneCarousel = pane.querySelector(slidesConfig.carouselSel);
+      const paneCarousel = pane.querySelector(slidesConfig.carouselSel) as HTMLElement;
       const modalBtns = Array.from(pane.querySelectorAll(btnSel)) as HTMLElement[];
       const modals = new Modal({
         ...modalParams,
@@ -94,7 +94,7 @@ const initApp = () => {
 
       submitForm(modals);
 
-      if(paneCarousel) handleCarousel(slidesConfig.carouselSel);
+      if(paneCarousel) handleCarousel(paneCarousel);
     }
   });
   new TabsRenderer<TTeamItemData>({
@@ -144,12 +144,12 @@ const initApp = () => {
       return data;
     },
     handlePane: (pane: HTMLElement) => {
-      const paneCarousel = pane.querySelector(slidesConfig.carouselSel);
+      const paneCarousel = pane.querySelector(slidesConfig.carouselSel) as HTMLElement;
       const togglers = Array.from(pane.querySelectorAll('.js-show-example')) as HTMLElement[];
 
       togglers.forEach(btn => new TogglerExtended({ btn }));
 
-      if(paneCarousel) handleCarousel(slidesConfig.carouselSel);
+      if(paneCarousel) handleCarousel(paneCarousel);
     }
   });
   new TestimonialTabsRenderer<TTestimonialItemData>({
@@ -171,10 +171,8 @@ const initApp = () => {
     handlePane: (pane: HTMLElement) => {
       if(!pane) return;
 
-      new Accordion({
-        holder: pane
-      });
-      handleCarousel(slidesConfig.carouselSel);
+      new Accordion({ holder: pane });
+      handleCarousel(pane);
     }
   });
   new Toggler({
