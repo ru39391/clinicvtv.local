@@ -6,14 +6,14 @@
         <span class="examples-item__btn">после</span>
       </div>
       <picture class="examples-item__pic">
-        <source type="image/webp" srcset="https://39391.ru/{{ webp_before }}"/>
-        <source type="image/jpeg" srcset="https://39391.ru/{{ thumb_before }}"/>
-        <img class="img-cover" src="https://39391.ru/{{ thumb_before }}" alt="{{ desc }}"/>
+        <source type="image/webp" srcset="{{ webp_before }}"/>
+        <source type="image/jpeg" srcset="{{ thumb_before }}"/>
+        <img class="img-cover" src="{{ thumb_before }}" alt="{{ desc }}"/>
       </picture>
       <picture class="examples-item__pic examples-item__pic_type_after">
-        <source type="image/webp" srcset="https://39391.ru/{{ webp_after }}"/>
-        <source type="image/jpeg" srcset="https://39391.ru/{{ thumb_after }}"/>
-        <img class="img-cover" src="https://39391.ru/{{ thumb_after }}" alt="{{ desc }}"/>
+        <source type="image/webp" srcset="{{ webp_after }}"/>
+        <source type="image/jpeg" srcset="{{ thumb_after }}"/>
+        <img class="img-cover" src="{{ thumb_after }}" alt="{{ desc }}"/>
       </picture>
       <div class="examples-item__handler"></div>
       <input class="examples-item__range js-item-feature" type="range" min="0" max="100" value="50" aria-label="Сравнить до и после" />

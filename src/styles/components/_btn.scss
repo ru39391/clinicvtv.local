@@ -1,15 +1,30 @@
 @use "../utils/helpers" as *;
 
 .btn {
+  @include border(2px,var(--color-transp));
   min-height: 38px;
-  padding: 6px 32px;
-  font-weight: var(--fw-medium);
-  line-height: var(--line-height-body);
-  border-radius: 25px;
+  padding: .5em .8em;
+  font-size: .85rem;
+  font-weight: var(--fw-semibold);
+  border-radius: 30px;
+  transition: all .3s ease;
+
+  @media #{$breakpoint-up-sm} {
+    padding: .5em 1em;
+    font-size: .95rem;
+  }
+
+  &:hover {
+    transform: translateY(-1px);
+  }
 
   &.btn-primary {
-    color: var(--color-white);
-    background-color: var(--color-primary);
+    color: var(--blue);
+    border-color: var(--blue);
+
+    &:hover {
+      background-color: rgba(31, 111, 178, .08);
+    }
   }
 
   &.btn-sm {
@@ -29,10 +44,10 @@
 .btn-toggler {
   @include border(2px,var(--color-grey));
   font-weight: var(--fw-semibold);
-  padding: .55em 1.1em;
+  padding: .5em 1.1em;
   border-radius: 30px;
-  transition: all .3s ease;
   background-color: var(--color-white);
+  transition: all .3s ease;
 
   &.is-active {
     color: var(--color-white);

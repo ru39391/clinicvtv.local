@@ -91,20 +91,9 @@ class TabsRenderer<T extends TCommonData> extends Tabs {
       webp: pics?.webp || ''
     };
     const row = Utils.parseData({
-      data: { webp, thumb, title, url },
+      data: { webp, thumb, title, url, introtext, depts },
       tpl: this.itemRow as Template,
       rowSel: this.itemSel
-    });
-    const rowContent = row?.querySelector(this.itemContentSel) as HTMLElement;
-    const { start, end } = rowContent.dataset;
-    const about = Boolean(introtext) ? [depts, `${start} ${introtext} ${end}`] : [depts];
-
-    about.forEach(str => {
-      const feature = this.renderFeatureItem(str || '');
-
-      if(!feature) return;
-
-      rowContent.append(feature as HTMLElement);
     });
 
     return row as HTMLElement;

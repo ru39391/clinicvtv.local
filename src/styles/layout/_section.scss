@@ -254,16 +254,10 @@
 .section-title {
   @extend %section-title;
   text-align: center;
-  margin-bottom: 40px;
-
-  @media #{$breakpoint-up-md} {
-    //margin-bottom: 36px;
-  }
+  margin: 0 0 40px;
 
   &.section-title_mb_md {
-    @media #{$breakpoint-up-md} {
-      //margin-bottom: 30px;
-    }
+    margin: 0 0 .5em;
   }
 
   &.section-title_mb_none {
@@ -271,7 +265,7 @@
   }
 
   & + .section-desc {
-    @include my(0.5em,40px);
+    @include my(.5em,40px);
   }
 }
 

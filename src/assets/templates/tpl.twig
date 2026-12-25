@@ -462,6 +462,8 @@
       </div>
     </div>
 
+    </div>
+
     <div class="section section_type_row section_type_cols">
       <div class="section__aside">
         <div class="section-title section-title_mb_md">Полезно знать</div>
@@ -493,9 +495,10 @@
       name: 'ГАРЬКУША Алина Алексеевна'
     } %}
     <div class="section">
-      <div class="section-title">Наша команда</div>
+      <div class="section-title section-title_mb_none">Наша команда</div>
+      <div class="section-desc">Специалисты с опытом и вниманием к деталям</div>
 
-      <div class="team-wrapper team-wrapper_type_grid">
+      <div class="team-wrapper team-wrapper_type_grid" style="display:none;">
       {% for item in [1,2,3,4,5,6,7] %}
         <div class="team-item">
           <img class="team-item__img img-fluid" src="{{ doctor.pic }}" alt="" />
@@ -520,23 +523,33 @@
       {% endfor %}
       </div>
 
-      <div class="tab-section js-team-tabs">
-        <div class="tab-nav js-tab-nav">
-          <button class="btn-toggler js-tabs-link" data-pane="team-tab-12" data-action="team" data-id="12" type="button">Терапевты</button>
-          <button class="btn-toggler js-tabs-link" data-pane="team-tab-13" data-action="team" data-id="13" type="button">Детские стоматологи</button>
-          <button class="btn-toggler js-tabs-link" data-pane="team-tab-14" data-action="team" data-id="14" type="button">Ортопеды</button>
-          <button class="btn-toggler js-tabs-link" data-pane="team-tab-15" data-action="team" data-id="15" type="button">Ортодонты</button>
-          <button class="btn-toggler js-tabs-link" data-pane="team-tab-16" data-action="team" data-id="16" type="button">Хирурги-имплантологи</button>
+      <div class="container js-team-tabs">
+        <div class="tab-nav tab-nav_type_row js-tab-nav">
+          {% for item in [
+            { id: '12', name: 'Терапевты' },
+            { id: '13', name: 'Детские стоматологи' },
+            { id: '14', name: 'Ортопеды' },
+            { id: '15', name: 'Ортодонты' },
+            { id: '16', name: 'Хирурги-имплантологи' }
+          ] %}
+          <button
+            class="btn-toggler btn-toggler_bg_dark js-tabs-link"
+            data-pane="team-tab-{{ item.id }}"
+            data-action="team"
+            data-id="{{ item.id }}"
+            type="button"
+          >
+            {{ item.name }}
+          </button>
+          {% endfor %}
         </div>
-        <div class="tab-content js-tab-content" data-href="nasha-komanda/"></div>
+        <div class="tab-content js-tab-content"></div>
       </div>
-    </div>
-
     </div>
 
     <div class="section section_bg_alt js-testimonials-list">
       <div class="container">
-        <div class="section-title">Отзывы наших пацентов</div>
+        <div class="section-title section-title_mb_md">Отзывы наших пацентов</div>
         <div class="tab-nav is-hidden js-tab-nav">
           <button class="btn-toggler js-tabs-link is-active" data-pane="testimonial-tab-12" data-action="testimonials" data-id="12" type="button"></button>
         </div>

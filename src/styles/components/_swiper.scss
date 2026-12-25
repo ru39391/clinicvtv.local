@@ -3,7 +3,24 @@
 .swiper {
   @extend %d-flex-column;
   width: 100%;
-  gap: 24px 0;
+}
+
+.swiper-wrapper {
+  @include py(6px,20px);
+  display: flex;
+}
+
+.swiper-slide {
+  flex-basis: 100%;
+
+  @media #{$breakpoint-up-sm} {
+    flex-basis: unset;
+  }
+}
+
+.swiper-intro {
+  @extend %d-flex-centered;
+  margin: 14px 0 40px;
 }
 
 .swiper-nav-btn {
@@ -29,12 +46,12 @@
 
 .swiper-footer {
   @extend %d-flex-ai-center;
-  display: none;
   width: 100%;
+  padding: 0 0 4px;
   gap: 0 16px;
 
   @media #{$breakpoint-up-md} {
-    display: flex;
+    padding: 0;
   }
 
   &.swiper-footer_pagination_none {
@@ -49,8 +66,6 @@
 .swiper-pagination {
   @extend %d-flex-centered;
   position: static;
-  padding: 4px 0;
-  gap: 0 10px;
   flex-grow: 1;
 
   .swiper-pagination-bullet {
@@ -59,12 +74,16 @@
 }
 
 .swiper-pagination-bullet {
-  @include fw(18px);
-  @include wh(18px);
+  @include fw(10px);
+  @include wh(10px);
   cursor: pointer;
-  background-color: var(--color-grey);
+  background-color: var(--line);
+  transition: all .3s ease;
 
   &.is-active {
-    background-color: var(--color-primary);
+    @include fw(28px);
+    width: 28px;
+    border-radius: var(--radius);
+    background-color: var(--blue-deep);
   }
 }

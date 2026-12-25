@@ -14,11 +14,15 @@ html {
 
 body {
   @extend %d-flex-column;
-  @include fs-lh(var(--font-size-body),1.55);
+  @include fs-lh(var(--font-size-sm),1.55);
   font-family: var(--font-family-body);
   color: var(--color-basic);
   background-color: var(--color-light-blue);
   height: 100%;
+
+  @media #{$breakpoint-up-md} {
+    font-size: var(--font-size-body);
+  }
 }
 
 .container {
@@ -51,6 +55,10 @@ body {
 
 .zi-2 {
   @include zi(2);
+}
+
+.w-100 {
+  width: 100%;
 }
 
 .w-auto {

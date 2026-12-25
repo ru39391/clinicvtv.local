@@ -1,5 +1,8 @@
 import Swiper from "swiper";
 import { Autoplay, Navigation, Pagination } from 'swiper/modules';
+import type { SwiperOptions } from 'swiper/types';
+
+const setSwiperBreakpoints = (value: string | undefined): SwiperOptions => ({ slidesPerView: value ? Number(value) : 1 });
 
 export const handleSlider = (sel: string): Swiper => new Swiper(sel, {
   modules: [Autoplay, Navigation],
@@ -21,13 +24,19 @@ export const handleSlider = (sel: string): Swiper => new Swiper(sel, {
 
 export const handleCarousel = (item: HTMLElement): Swiper => {
   const dataset = item ? item.dataset : null;
-  const slidesPerView = dataset ? Number(dataset.slidesCounter) : "auto";
+  const breakpoints = {
+    ...(dataset && { 768: setSwiperBreakpoints(dataset.smSlidesCounter) }),
+    ...(dataset && { 992: setSwiperBreakpoints(dataset.mdSlidesCounter || dataset.slidesCounter) }),
+    ...(dataset && { 1200: setSwiperBreakpoints(dataset.slidesCounter) })
+  };
+  console.log(item, breakpoints);
 
   return new Swiper(item, {
     modules: [Pagination],
     loop: false,
-    slidesPerView,
-    spaceBetween: 0,
+    slidesPerView: "auto",
+    spaceBetween: 22,
+    breakpoints,
     grabCursor: true,
     pagination: {
       el: ".swiper-pagination",
