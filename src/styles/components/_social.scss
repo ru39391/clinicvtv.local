@@ -1,18 +1,27 @@
 @use "../utils/helpers" as *;
 
 .social {
+  @extend %d-flex-ai-center;
   gap: 0 10px;
-
-  &.social_hidden {
-    @extend %d-flex-ai-center;
-    display: none;
-
-    @media #{$breakpoint-up-xs} {
-      display: flex;
-    }
-  }
 
   &.social_jc_end {
     justify-content: flex-end;
+  }
+}
+
+.social__item {
+  @extend %d-flex-column;
+  @extend %d-flex-centered;
+  @include fw(40px);
+  @include wh(40px);
+  border-radius: 50%;
+  border: 2px solid var(--blue);
+  color: var(--blue);
+  background-color: var(--color-white);
+  transition: all .3s ease;
+
+  &:hover {
+    color: var(--color-white);
+    background-color: var(--blue-deep);
   }
 }

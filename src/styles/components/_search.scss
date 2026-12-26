@@ -2,20 +2,15 @@
 
 .search-form {
   @extend %d-flex-ai-center;
+  padding: 4px 4px 4px 0;
+  max-width: 280px;
+  gap: 6px;
   order: 1;
-  flex-direction: row-reverse;
-  background-color: var(--color-transp);
+  border-radius: 999px;
+  background-color: var(--color-white);
 
   @media #{$breakpoint-up-sm} {
     order: 2;
-    flex-direction: row;
-    border-radius: 14px;
-    border: 1px solid var(--color-dark);
-    background-color: var(--color-white);
-  }
-
-  @media #{$breakpoint-up-md} {
-    max-width: 216px;
   }
 
   &.search-form_hidden {
@@ -28,20 +23,19 @@
 .search-form__btn {
   @extend %d-flex-column;
   @extend %d-flex-centered;
-  @include wh(28px);
-  @include fw(28px);
+  @include wh(36px);
+  @include fw(36px);
+  order: 2;
   border-radius: 50%;
   transform: translateX(-2px);
-  color: var(--color-primary);
-
-  @media #{$breakpoint-up-sm} {
-    color: var(--color-dark);
-    border: 1px solid var(--color-dark);
-  }
+  color: var(--color-white);
+  background-color: var(--blue-deep);
 }
 
 .search-form__field {
+  order: 1;
   width: 100%;
-  padding: 0 16px 0 8px;
-  font-size: var(--font-size-sm);
+  padding: 8px 0 8px 16px;
+  font-size: .95rem;
+  color: var(--blue-ink);
 }

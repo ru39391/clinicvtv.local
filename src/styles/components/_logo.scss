@@ -11,11 +11,10 @@
   border-radius: 30px;
 
   &.logo_bg_white {
-    @media #{$breakpoint-up-md} {
-      max-width: 336px;
-      padding: 8px 30px;
-      background-color: var(--color-white);
-    }
+    max-width: 184px;
+    padding: 10px;
+    border-radius: 12px;
+    background-color: var(--color-white);
   }
 }
 

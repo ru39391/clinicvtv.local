@@ -2,23 +2,30 @@
 
 .btn {
   @include border(2px,var(--color-transp));
-  min-height: 38px;
-  padding: .5em .8em;
-  font-size: .85rem;
   font-weight: var(--fw-semibold);
   border-radius: 30px;
-  transition: all .3s ease;
-
-  @media #{$breakpoint-up-sm} {
-    padding: .5em 1em;
-    font-size: .95rem;
-  }
+  transition: all .1s ease;
 
   &:hover {
     transform: translateY(-1px);
   }
 
   &.btn-primary {
+    color: var(--color-white);
+    border-color: var(--blue);
+    background-color: var(--blue);
+
+    &:hover {
+      border-color: var(--color-primary);
+      background-color: var(--color-primary);
+    }
+  }
+
+  &.btn-shadow {
+    box-shadow: 0 8px 20px rgba(31, 111, 178, .3);
+  }
+
+  &.btn-bordered {
     color: var(--blue);
     border-color: var(--blue);
 
@@ -28,7 +35,17 @@
   }
 
   &.btn-sm {
-    min-width: 222px;
+    min-height: 38px;
+    // TODO: проверить
+    //padding: .5em .8em;
+    //font-size: .85rem;
+    padding: .5em 1em;
+    font-size: .95rem;
+
+    @media #{$breakpoint-up-xs} {
+      padding: .5em 1em;
+      font-size: .95rem;
+    }
   }
 
   &.btn-md {

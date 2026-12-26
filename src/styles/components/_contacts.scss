@@ -3,6 +3,7 @@
 .contacts {
   @extend %d-flex-column;
   gap: 10px 0;
+  margin: 0 0 6px;
 
   &.contacts_type_list {
     justify-content: space-around;
@@ -39,21 +40,7 @@
 
 .contacts__item {
   @extend %d-flex-ai-center;
-  @include fs-lh(var(--font-size-xs),18px);
-  font-family: var(--font-family-title);
-  font-weight: var(--fw-light);
-  gap: 0 8px;
-
-  @media #{$breakpoint-up-sm} {
-    @include fs-lh(var(--font-size-md),var(--line-height-body));
-    font-weight: var(--fw-normal);
-  }
-
-  &.contacts__item_fs_sm {
-    @media #{$breakpoint-up-sm} {
-      @include fs-lh(var(--font-size-sm),18px);
-    }
-  }
+  gap: 0 10px;
 
   &.contacts__item_color_secondary {
     color: var(--color-secondary);

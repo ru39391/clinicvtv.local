@@ -20,7 +20,7 @@ body {
   background-color: var(--color-light-blue);
   height: 100%;
 
-  @media #{$breakpoint-up-md} {
+  @media #{$breakpoint-up-sm} {
     font-size: var(--font-size-body);
   }
 }
