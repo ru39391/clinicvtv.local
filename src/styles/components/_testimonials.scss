@@ -1,6 +1,7 @@
 @use "../utils/helpers" as *;
 
 .testimonials-wrapper {
+  @include py(6px,20px);
   display: flex;
 
   &.testimonials-wrapper_type_grid {

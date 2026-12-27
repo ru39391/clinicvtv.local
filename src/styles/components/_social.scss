@@ -27,6 +27,7 @@
   &:hover {
     color: var(--blue);
     border-color: var(--blue);
+    transform: translateY(-1px);
   }
 
   &.social__item_bordered {

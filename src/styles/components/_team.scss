@@ -1,6 +1,8 @@
 @use "../utils/helpers" as *;
 
 .team-wrapper {
+  @include py(6px,20px);
+
   &.team-wrapper_type_grid {
     @extend %d-flex-column;
     gap: 16px;

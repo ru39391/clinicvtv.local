@@ -3,6 +3,8 @@
 .btn {
   @include border(2px,var(--color-transp));
   font-weight: var(--fw-semibold);
+  min-height: 44px;
+  padding: .7em 1.4em;
   border-radius: 30px;
   transition: all .1s ease;
 
@@ -32,19 +34,33 @@
     &:hover {
       background-color: rgba(31, 111, 178, .08);
     }
+
+    &.btn-inverted {
+      color: var(--color-white);
+      border-color: rgba(255, 255, 255, .55);
+
+      &:hover {
+        background-color: rgba(255, 255, 255, .14);
+      }
+    }
   }
 
   &.btn-sm {
     min-height: 38px;
-    // TODO: проверить
-    //padding: .5em .8em;
-    //font-size: .85rem;
     padding: .5em 1em;
     font-size: .95rem;
 
-    @media #{$breakpoint-up-xs} {
-      padding: .5em 1em;
-      font-size: .95rem;
+    // TODO: проверить
+    //padding: .5em .8em;
+    //font-size: .85rem;
+  }
+
+  &.btn-lg {
+    padding: .8em 1.8em;
+    font-size: 1.05rem;
+
+    @media #{$breakpoint-up-sm} {
+      padding-block: .9em;
     }
   }
 

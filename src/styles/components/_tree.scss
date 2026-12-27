@@ -1,0 +1,93 @@
+@use "../utils/helpers" as *;
+
+.tree {
+  pointer-events: none;
+  color: var(--tree-light);
+}
+
+.tree-section {
+  position: absolute;
+  right: 70%;
+  top: 50%;
+  height: 153%;
+  aspect-ratio: 1715/1820;
+  opacity: 0.16;
+  transform: translateY(-50%) scaleX(-1);
+
+  @media #{$breakpoint-up-md} {
+    opacity: 0.2;
+  }
+
+  .tree-item {
+    animation-name: vt-sway-big;
+    animation-duration: 4.2s;
+  }
+}
+
+.tree-bg {
+  @include wh(100%);
+  display: block;
+  fill: currentColor;
+  overflow: visible;
+
+  &.tree-bg_animated {
+    -webkit-mask-image: linear-gradient(to top, #000 40%, transparent 60%);
+    mask-image: linear-gradient(to top, #000 40%, transparent 60%);
+    -webkit-mask-size: 100% 250%;
+    mask-size: 100% 250%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+}
+
+[class*="active"] {
+  .tree-bg_animated {
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+    transition:
+      -webkit-mask-position 3.4s cubic-bezier(0.35, 0.6, 0.25, 1),
+      mask-position 3.4s cubic-bezier(0.35, 0.6, 0.25, 1);
+  }
+}
+
+.tree-body {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  animation: vt-breathe 9s ease-in-out infinite alternate;
+}
+
+.tree-item {
+  transform-box: fill-box;
+  transform-origin: var(--ox, 50%) var(--oy, 0%);
+  animation: vt-sway 5.5s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -1.1s);
+}
+
+@keyframes vt-breathe {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.012);
+  }
+}
+
+@keyframes vt-sway {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes vt-sway-big {
+  from {
+    transform: rotate(-14deg);
+  }
+  to {
+    transform: rotate(16deg);
+  }
+}

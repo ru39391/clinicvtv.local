@@ -38,7 +38,6 @@
     </div>
   </header>
 <div class="wrapper__inner">
-<div style="display:none;">
 {#
   <nav class="pathway">
     <a class="pathway__item" href="#">
@@ -137,30 +136,37 @@
   </div>
  #}
   <div class="promo">
-    <div class="swiper js-slides">
+    <div class="promo__slides swiper js-slides">
       <div class="swiper-wrapper">
-        {% for item in [1,2,3,4] %}
+      {% for item in [1,2,3,4] %}
         <div class="promo__item swiper-slide">
-          <img class="promo__img promo__img_type_mobile" src="src/assets/images/promo-mobile.png" alt="" />
-          <img class="promo__img promo__img_type_desktop" src="src/assets/images/promo.png" alt="" />
+          <img class="promo__img" src="https://usovyhome-del.github.io/img/hero/hero-1-clinic.jpg" alt="" />
+          <div class="promo__bg">
+            <div class="tree tree-section">{# // TODO: настроить размещение дерева #}</div>
+          </div>
           <div class="promo__wrapper">
-            <div class="promo__content">
-              <div class="promo__subtitle">Стоматология ВТВ</div>
-              <div class="promo__title">ваша улыбка - наша история</div>
-              <div class="promo__desc">
-                <p>Многолетний опыт и забота о каждом пациенте</p>
+            <div class="promo__row container">
+              <div class="promo__content">
+                <div class="promo__subtitle">Стоматология ВТВ</div>
+                <div class="promo__intro">
+                  <span class="promo__intro-value">20</span>
+                  <span class="promo__intro-desc">лет<br />истории</span>
+                </div>
+                <div class="promo__title">Ваша улыбка —<span>наша история</span></div>
+                <div class="promo__desc"><p>Многолетний опыт и забота о каждом пациенте</p></div>
+                <div class="promo__actions">
+                  <button class="promo__btn btn btn-primary btn-lg js-modal-btn" data-target="form" type="button">Записаться на сайте</button>
+                  <button class="promo__btn btn btn-bordered btn-inverted btn-lg" type="button">Посмотреть цены</button>
+                </div>
               </div>
-              <button class="btn btn-primary js-modal-btn btn-md" data-target="form" type="button">Записаться на сайте</button>
+              <div class="promo__meta">
+                <span class="promo__meta-caption">Стоматология ВТВ</span>
+                <span>м. Тушинская, Волоколамское ш., 94</span>
+              </div>
             </div>
           </div>
         </div>
-        {% endfor %}
-      </div>
-      <div class="swiper-nav-btn swiper-nav-btn_type_prev js-slides-nav-prev">
-        <img src="src/assets/icons/arrow-left-icon.svg" alt="" />
-      </div>
-      <div class="swiper-nav-btn swiper-nav-btn_type_next js-slides-nav-next">
-        <img src="src/assets/icons/arrow-right-icon.svg" alt="" />
+      {% endfor %}
       </div>
     </div>
   </div>
@@ -194,6 +200,8 @@
       </div>
     </div>
 
+
+<div style="display:none;">
     <div class="section">
       <blockquote class="blockquote">
         <img src="src/assets/icons/blockquote-icon.svg" alt="" />

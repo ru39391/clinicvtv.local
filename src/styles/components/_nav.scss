@@ -21,6 +21,7 @@
     align-items: center;
     position: static;
     animation: none;
+    background-color: var(--color-transp);
   }
 
   &.is-visible {
