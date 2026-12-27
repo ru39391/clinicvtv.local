@@ -4,8 +4,12 @@
   @extend %d-flex-ai-center;
   gap: 0 10px;
 
-  &.social_jc_end {
-    justify-content: flex-end;
+  &.social_hidden {
+    display: none;
+
+    @media #{$breakpoint-up-xs} {
+      display: flex;
+    }
   }
 }
 
@@ -14,14 +18,23 @@
   @extend %d-flex-centered;
   @include fw(40px);
   @include wh(40px);
-  border-radius: 50%;
-  border: 2px solid var(--blue);
   color: var(--blue);
+  border-radius: 50%;
+  border: 1px solid var(--line);
   background-color: var(--color-white);
   transition: all .3s ease;
 
   &:hover {
-    color: var(--color-white);
-    background-color: var(--blue-deep);
+    color: var(--blue);
+    border-color: var(--blue);
+  }
+
+  &.social__item_bordered {
+    border: 2px solid var(--blue);
+
+    &:hover {
+      color: var(--color-white);
+      background-color: var(--blue-deep);
+    }
   }
 }

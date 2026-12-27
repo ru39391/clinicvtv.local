@@ -1,17 +1,13 @@
 @use "../utils/helpers" as *;
 
 .logo {
-  @extend %d-flex-ai-center;
-  gap: 0 8px;
-  max-width: 276px;
-  font-size: 64px;
-  font-weight: var(--fw-bold);
-  color: var(--color-primary);
-  text-transform: uppercase;
-  border-radius: 30px;
+  @extend %d-flex-column;
+  @extend %d-flex-centered;
+  @include wh(auto,55px);
 
   &.logo_bg_white {
     max-width: 184px;
+    height: auto;
     padding: 10px;
     border-radius: 12px;
     background-color: var(--color-white);

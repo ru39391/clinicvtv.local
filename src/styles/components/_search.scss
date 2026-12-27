@@ -5,17 +5,69 @@
   padding: 4px 4px 4px 0;
   max-width: 280px;
   gap: 6px;
-  order: 1;
   border-radius: 999px;
   background-color: var(--color-white);
 
-  @media #{$breakpoint-up-sm} {
-    order: 2;
-  }
+  &.search-form_type_wrapper {
+    @include container;
+    @include border(0 0 1px,var(--line));
+    order: 1;
+    gap: 0;
+    padding: 8px 4px 12px;
+    max-width: unset;
+    border-radius: 0;
+    flex-direction: row-reverse;
 
-  &.search-form_hidden {
-    @media #{$breakpoint-only-sm} {
+    @media #{$breakpoint-up-lg} {
+      width: auto;
+      padding: 0;
+      border: 0;
+      order: 2;
+    }
+
+    &.is-visible {
+      .search-form__field {
+        @media #{$breakpoint-up-lg} {
+          width: 160px;
+          padding: 6px 4px 6px 10px;
+        }
+      }
+    }
+
+    .search-form__field {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+
+      @media #{$breakpoint-up-lg} {
+        @include border(0 0 1px,var(--blue));
+        width: 0;
+        padding: 0;
+        border-radius: 0;
+      }
+
+      &:focus {
+        @media #{$breakpoint-up-lg} {
+          border-radius: 8px;
+        }
+      }
+    }
+
+    .search-form__btn {
       display: none;
+      color: var(--blue-ink);
+      border-color: var(--line);
+      background-color: var(--color-white);
+
+      &:hover {
+        color: var(--blue);
+        border-color: var(--blue);
+        background-color: var(--color-white);
+      }
+
+      @media #{$breakpoint-up-lg} {
+        display: flex;
+      }
     }
   }
 }
@@ -25,11 +77,27 @@
   @extend %d-flex-centered;
   @include wh(36px);
   @include fw(36px);
+  @include border(1px,var(--color-transp));
   order: 2;
   border-radius: 50%;
-  transform: translateX(-2px);
   color: var(--color-white);
   background-color: var(--blue-deep);
+  transform: translateX(-2px);
+  transition: all .3s ease;
+
+  &:hover {
+    background-color: var(--blue);
+  }
+
+  &.is-active {
+    .search-form__icon_type_show {
+      display: none;
+    }
+
+    .search-form__icon_type_hide {
+      display: block;
+    }
+  }
 }
 
 .search-form__field {
@@ -38,4 +106,14 @@
   padding: 8px 0 8px 16px;
   font-size: .95rem;
   color: var(--blue-ink);
+  transition: all .3s ease;
+}
+
+.search-form__icon {
+  display: none;
+  pointer-events: none;
+
+  &.search-form__icon_type_show {
+    display: block;
+  }
 }

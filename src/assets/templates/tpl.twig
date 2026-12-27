@@ -1,128 +1,44 @@
 <div class="wrapper">
-<div class="wrapper__inner"><div style="display:none;">
   <header class="header">
-    <div class="header__logo">
-      <a class="logo" href="/"><img src="src/assets/icons/logo-icon.svg" alt="" /></a>
-    </div>
-    <div class="header__social">
-      <div class="social social_jc_end social_hidden">
-        <button class="btn btn-primary js-modal-btn" type="button">Записаться</button>
-        <a class="social__item" href="#"><img src="src/assets/icons/max-icon.svg" alt="" /></a>
+    <div class="header__row container">
+      <div class="header__logo">
+        <a class="logo" href="/"><img src="src/assets/icons/logo-icon.svg" alt="" /></a>
       </div>
-    </div>
-    <div class="header__contacts">
-      <button class="nav-toggler js-nav-toggler" data-target="js-nav" type="button">
-        <span class="nav-toggler__show-icon"><img class="icon-fluid" src="src/assets/icons/nav-icon.svg" alt="" /></span>
-        <span class="nav-toggler__close-icon"><img class="icon-fluid" src="src/assets/icons/close-icon.svg" alt="" /></span>
-      </button>
-      <div class="contacts contacts_type_list contacts_border_right">
-        <a class="contacts__item contacts__item_color_secondary" href="tel:+79169519951">
-          <img src="src/assets/icons/phone-icon.svg" alt="" />
-          <span class="contacts__item-caption contacts__item-caption_hidden">+7 (916) 951-99-51</span>
-        </a>
-        <a class="contacts__item contacts__item_color_secondary" href="tel:+74954919341">
-          <img src="src/assets/icons/phone-icon.svg" alt="" />
-          <span class="contacts__item-caption contacts__item-caption_hidden">+7 (495) 491-93-41</span>
-        </a>
+      <nav class="nav-wrapper js-nav">
+        <ul class="nav">
+          <a class="nav__item is-active" href="#">Услуги</a>
+          <a class="nav__item" href="#">Команда</a>
+          <a class="nav__item" href="#">Стоимость</a>
+          <a class="nav__item" href="#">Акции</a>
+          <a class="nav__item" href="#">Контакты</a>
+        </ul>
+        <form class="search-form search-form_type_wrapper js-search">
+          <button class="search-form__btn js-search-toggler" data-target="js-search" type="button">
+            <span class="search-form__icon search-form__icon_type_show"><img src="src/assets/icons/search-icon.svg" alt="" /></span>
+            <span class="search-form__icon search-form__icon_type_hide"><img src="src/assets/icons/close-icon.svg" alt="" /></span>
+          </button>
+          <input class="search-form__field" type="text" placeholder="Поиск" />
+        </form>
+      </nav>
+      <div class="header__contacts">
+        <div class="contacts contacts_mb_none">
+          <a class="contacts__item contacts__item_color_secondary text-nowrap" href="tel:+74954919341">+7 (495) 491-93-41</a>
+        </div>
       </div>
-      <div class="contacts contacts_type_list">
-        <div class="contacts__item contacts__item_color_secondary contacts__item_fs_sm">
-          <img src="src/assets/icons/placemark-icon.svg" alt="" />
-          <span class="contacts__item-caption">
-            м. Тушинская<span class="contacts__item-address">Волоколамское ш., 94</span>
-          </span>
+      <div class="header__social">
+        <div class="social social_hidden">
+          <a class="social__item" href="#"><img src="src/assets/icons/max-icon.svg" alt="" /></a>
+          <button class="btn btn-primary btn-shadow btn-sm js-modal-btn" type="button">Записаться</button>
         </div>
-        <div class="contacts__item contacts__item_color_secondary">
-          <img src="src/assets/icons/hours-icon.svg" alt="" />
-          Пн-Сб: 9-21 | Вс: 10-18
-        </div>
+        <button class="nav-toggler js-nav-toggler" data-target="js-nav" type="button" aria-expanded="true" aria-controls="nav-wrapper" aria-label="Открыть меню">
+          <span class="nav-toggler__show-icon"><img class="icon-fluid" src="src/assets/icons/nav-icon.svg" alt="" /></span>
+          <span class="nav-toggler__hide-icon"><img class="icon-fluid" src="src/assets/icons/close-icon.svg" alt="" /></span>
+        </button>
       </div>
     </div>
   </header>
-
-  <nav class="nav-wrapper js-nav">
-    <ul class="nav">
-      <li class="nav__row js-accordion">
-        <a class="nav__item is-active" href="#">
-          <img class="nav__item-icon" src="src/assets/icons/tooth-icon.svg" alt="" />
-          Услуги
-        </a>
-        <button class="nav__toggler js-accordion-btn" type="button"></button>
-        <div class="nav__dropdown">
-          <ul class="nav__aside">
-            <li class="nav__row js-accordion">
-              <a class="nav__item" href="#">Лечение зубов</a>
-              <div class="nav__dropdown">
-                <a class="nav__item" href="#">Лечение кариеса</a>
-                <a class="nav__item" href="#">Лечение кист зубов</a>
-                <a class="nav__item" href="#">Лечение клиновидного деффекта</a>
-              </div>
-              <button class="nav__toggler js-accordion-btn" type="button"></button>
-            </li>
-            <li class="nav__row js-accordion">
-              <a class="nav__item" href="#">Детская стоматология</a>
-              <div class="nav__dropdown">
-                <a class="nav__item" href="#">Лечение кист зубов</a>
-                <a class="nav__item" href="#">Лечение клиновидного деффекта</a>
-                <a class="nav__item" href="#">Лечение кариеса</a>
-              </div>
-              <button class="nav__toggler js-accordion-btn" type="button"></button>
-            </li>
-            <li class="nav__row js-accordion">
-              <a class="nav__item" href="#">Протезирования зубов</a>
-              <div class="nav__dropdown">
-                <a class="nav__item" href="#">Лечение кариеса</a>
-                <a class="nav__item" href="#">Лечение клиновидного деффекта</a>
-              </div>
-              <button class="nav__toggler js-accordion-btn" type="button"></button>
-            </li>
-            <li class="nav__row js-accordion">
-              <a class="nav__item" href="#">Исправление прикуса</a>
-              <div class="nav__dropdown">
-                <a class="nav__item" href="#">Лечение кариеса</a>
-                <a class="nav__item" href="#">Лечение кист зубов</a>
-              </div>
-              <button class="nav__toggler js-accordion-btn" type="button"></button>
-            </li>
-            <li class="nav__row">
-              <a class="nav__item" href="#">Удаление и имплантация зубов</a>
-            </li>
-            <li class="nav__row">
-              <a class="nav__item" href="#">Профилактика</a>
-            </li>
-          </ul>
-        </div>
-      </li>
-      <li class="nav__row">
-        <a class="nav__item" href="#">
-          <img class="nav__item-icon" src="src/assets/icons/heart-icon.svg" alt="" />
-          Наша команда
-        </a>
-      </li>
-      <li class="nav__row">
-        <a class="nav__item" href="#">
-          <img class="nav__item-icon" src="src/assets/icons/drop-icon.svg" alt="" />
-          Стоимость
-        </a>
-      </li>
-      <li class="nav__row">
-        <a class="nav__item" href="#">
-          <img class="nav__item-icon" src="src/assets/icons/pills-icon.svg" alt="" />
-          Акции
-        </a>
-      </li>
-      <li class="nav__row">
-        <a class="nav__item" href="#">
-          <img class="nav__item-icon" src="src/assets/icons/cross-icon.svg" alt="" />
-          Контакты
-        </a>
-      </li>
-    </ul>
-    <form class="search-form search-form_hidden">
-      <button class="search-form__btn" type="button"><img src="src/assets/icons/search-icon.svg" alt="" /></button>
-      <input class="search-form__field" type="text" placeholder="Поиск" />
-    </form>
-  </nav>
+<div class="wrapper__inner">
+<div style="display:none;">
 {#
   <nav class="pathway">
     <a class="pathway__item" href="#">
@@ -679,15 +595,15 @@
       <a class="footer__nav-item" href="#">Вакансии</a>
     </nav>
     <div class="footer__nav footer__nav_type_search">
-      <form class="search-form">
-        <button class="search-form__btn" type="button"><img src="src/assets/icons/search-icon.svg" alt="" /></button>
-        <input class="search-form__field" type="text" placeholder="Поиск по сайту" />
-      </form>
-
       <a class="footer__nav-item" href="#">Новости</a>
       <a class="footer__nav-item" href="#">Лицензии и юридическая информация</a>
       <a class="footer__nav-item" href="#">Вакансии</a>
       <a class="footer__nav-item" href="#">Политика конфиденциальности</a>
+
+      <form class="search-form">
+        <button class="search-form__btn" type="button"><img src="src/assets/icons/search-icon.svg" alt="" /></button>
+        <input class="search-form__field" type="text" placeholder="Поиск по сайту" />
+      </form>
     </div>
     <div class="footer__contacts">
       <div class="contacts contacts_offset_none">
@@ -697,7 +613,7 @@
       </div>
       <div class="social">
         <button class="btn btn-primary btn-shadow btn-sm js-modal-btn" type="button">Записаться</button>
-        <a class="social__item" href="#"><img src="src/assets/icons/max-icon.svg" alt="" /></a>
+        <a class="social__item social__item_bordered" href="#"><img src="src/assets/icons/max-icon.svg" alt="" /></a>
       </div>
     </div>
   </div>

@@ -175,9 +175,11 @@ const initApp = () => {
       handleCarousel(pane);
     }
   });
-  new Toggler({
-    btnSel: '.js-nav-toggler',
-    btn: document.querySelector('.js-nav-toggler') as HTMLElement,
+  ['.js-nav-toggler', '.js-search-toggler'].forEach((btnSel) => {
+    new Toggler({
+      btnSel,
+      btn: document.querySelector(btnSel) as HTMLElement,
+    });
   });
 };
 
