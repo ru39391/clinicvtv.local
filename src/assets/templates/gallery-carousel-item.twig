@@ -1,7 +1,12 @@
-<div class="gallery__item js-gallery-item">
+<figure
+  class="gallery__item js-gallery-item"
+  style="--i:{{ idx }}"
+  aria-label="Открыть фото: галерея клиники"
+  data-lb-index="{{ idx }}"
+>
   <picture>
     <source type="image/webp" srcset="{{ webp }}"/>
     <source type="image/jpeg" srcset="{{ thumb }}"/>
     <img class="gallery__item-img" src="{{ thumb }}" alt="" />
   </picture>
-</div>
+</figure>

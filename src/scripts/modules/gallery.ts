@@ -7,10 +7,11 @@ type TPictureItemData = Record<"name" | "url" | "size_formatted" | "updatedAt" |
 
 const renderPicItem = (
   data: TPictureItemData["pics"],
-  rowTpl: Template
+  rowTpl: Template,
+  index: number
 ): HTMLElement => Utils.parseData(
   {
-    data,
+    data: {...data, idx: index},
     tpl: rowTpl,
     rowSel: '.js-gallery-item'
   }) as HTMLElement;
@@ -34,17 +35,25 @@ const renderPicsList = (
 
   const carouselWrapper = section?.querySelector('.js-carousel-wrapper');
 
-  arr.forEach((data, index, array) => {
-    const row = renderPicItem(data.pics, rowTpl);
+  arr.forEach((data, index) => {
+    const row = renderPicItem(data.pics, rowTpl, index);
 
     if(!row) return;
 
-    row.addEventListener('mouseenter', () => {
-      if(index === array.length - 1) carouselWrapper?.classList.add('is-active');
+    row.addEventListener("pointermove", (e) => {
+      const r = row.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+
+      row.style.setProperty("--ry", ((x - 0.5) * 16).toFixed(2) + "deg");
+      row.style.setProperty("--rx", ((0.5 - y) * 16).toFixed(2) + "deg");
+      row.style.setProperty("--mx", x * 100 + "%");
+      row.style.setProperty("--my", y * 100 + "%");
     });
 
-    row.addEventListener('mouseleave', () => {
-      if(index === array.length - 1) carouselWrapper?.classList.remove('is-active');
+    row.addEventListener("pointerleave", () => {
+      row.style.setProperty("--rx", "0deg");
+      row.style.setProperty("--ry", "0deg");
     });
 
     carouselWrapper?.append(row);

@@ -15,6 +15,7 @@ import Accordion from './modules/accordion';
 import ExampleTabsRenderer from './modules/example-tabs-renderer';
 import Modal from './modules/modal';
 import PriceTabsRenderer from './modules/price-tabs-renderer';
+import Section from './modules/section';
 import TestimonialTabsRenderer from './modules/testimonial-tabs-renderer';
 import Tabs from './modules/tabs';
 import TabsRenderer from './modules/tabs-renderer';
@@ -75,6 +76,7 @@ const initApp = () => {
   submitForm(modals);
 
   new Accordion();
+  new Section({ sel: '.js-gallery-wrapper' });
   new TabsRenderer<TTeamItemData>({
     ...tabsRendererConfig,
     tabsWrapper: document.querySelector('.js-team-tabs'),

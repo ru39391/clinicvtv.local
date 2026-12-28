@@ -31,3 +31,7 @@ export type TModalOptions<T> = {
   inputSel: string;
   handleOpen: ((data: T) => void) | null;
 };
+
+export type TSectionOptions = {
+  sel: string;
+}
