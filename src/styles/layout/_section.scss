@@ -3,8 +3,8 @@
 .section {
   @include py(72px);
 
-  @media #{$breakpoint-up-md} {
-    //@include py(50px);
+  &.section_py_md {
+    @include py(40px);
   }
 
   &.section_margin_bottom {

@@ -37,6 +37,224 @@
       </div>
     </div>
   </header>
+
+  <div class="promo">
+    <div class="promo__slides swiper js-slides">
+      <div class="swiper-wrapper">
+      {% for item in [1,2,3,4] %}
+        <div class="promo__item swiper-slide">
+          <img class="promo__img" src="https://usovyhome-del.github.io/img/hero/hero-1-clinic.jpg" alt="" />
+          <div class="promo__bg">
+            <div class="tree tree-section">{# // TODO: настроить размещение дерева #}</div>
+          </div>
+          <div class="promo__wrapper">
+            <div class="promo__row container">
+              <div class="promo__content">
+                <div class="promo__subtitle">Стоматология ВТВ</div>
+                <div class="promo__intro">
+                  <span class="promo__intro-value">20</span>
+                  <span class="promo__intro-desc">лет<br />истории</span>
+                </div>
+                <div class="promo__title">Ваша улыбка —<span>наша история</span></div>
+                <div class="promo__desc"><p>Многолетний опыт и забота о каждом пациенте</p></div>
+                <div class="promo__actions">
+                  <button class="promo__btn btn btn-primary btn-lg js-modal-btn" data-target="form" type="button">Записаться на сайте</button>
+                  <button class="promo__btn btn btn-bordered btn-inverted btn-lg" type="button">Посмотреть цены</button>
+                </div>
+              </div>
+              <div class="promo__meta">
+                <span class="promo__meta-caption">Стоматология ВТВ</span>
+                <span>м. Тушинская, Волоколамское ш., 94</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="section section_py_md content content_type_grid container">
+    <h1>Почему нам доверяют поколения пациентов:</h1>
+    <ul>
+      <li>Клиника с 20-летней историей</li>
+      <li>Врачи работают в ВТВ долгие годы</li>
+      <li>Спокойная семейная атмосфера</li>
+      <li>Индивидуальный подход без спешки</li>
+      <li>Понятные рекомендации и план лечения</li>
+      <li>Удобное расположение в Москве</li>
+    </ul>
+  </div>
+
+  {% set cards = [
+      {
+        title: 'Лечение',
+        desc: 'Терапия. Лечение кариеса и его осложнений: пульпита, периодонтита',
+      },
+      {
+        title: 'Детская стоматология',
+        desc: 'Лечение зубов детям любого возраста',
+      },
+      {
+        title: 'Протезирование',
+        desc: 'Ортопедия. Съемное и несъемное протезирование. На своих зубах и на имплантах.',
+      },
+      {
+        title: 'Исправление прикуса',
+        desc: 'Ортодонтия. Коррекция прикуса взрослым и детям.',
+      },
+      {
+        title: 'Хирургия и имплантация',
+        desc: 'Все виды имплантации: от одиночных имплантов до восстановления полностью беззубой челюсти. Удаление зубов любой сложности.',
+      },
+      {
+        title: 'Профилактика',
+        desc: 'Все мероприятия для профилактики: профилактические осмотры, профессиональная гигиена полости рта и отбеливание.',
+      },
+      {
+        title: 'Профилактика заболеваний зубов',
+        desc: 'Гигиена, фторирование, герметизация фиссур и отбеливание.',
+      }
+  ] %}
+  <div class="section container">
+    <div class="section-title">Услуги</div>
+    <div class="cards-wrapper">
+      {% for item in cards %}
+        <div class="card">
+          <div class="card__media"><img class="img-fluid" src="src/assets/images/serv-{{ loop.index }}.png" alt="" /></div>
+          <a class="card__title" href="#">{{ item.title }}</a>
+          <div class="card__desc">{{ item.desc }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="section section_bg_alt">
+    <div class="section-title section-title_mb_none">Наша команда</div>
+    <div class="section-desc">Специалисты с опытом и вниманием к деталям</div>
+
+    <div class="container js-team-tabs">
+      <div class="tab-nav tab-nav_type_row js-tab-nav">
+        {% for item in [
+          { id: '12', name: 'Терапевты' },
+          { id: '13', name: 'Детские стоматологи' },
+          { id: '14', name: 'Ортопеды' },
+          { id: '15', name: 'Ортодонты' },
+          { id: '16', name: 'Хирурги-имплантологи' }
+        ] %}
+        <button
+          class="btn-toggler btn-toggler_bg_dark js-tabs-link"
+          data-pane="team-tab-{{ item.id }}"
+          data-action="team"
+          data-id="{{ item.id }}"
+          type="button"
+        >
+          {{ item.name }}
+        </button>
+        {% endfor %}
+      </div>
+      <div class="tab-content js-tab-content"></div>
+    </div>
+  </div>
+
+  <div class="section container js-price-tabs">
+    <div class="section-title section-title_mb_none">Стоимость</div>
+    <div class="section-desc">Ориентировочные цены. Точную стоимость врач назовёт после осмотра.</div>
+    <div class="tab-nav tab-nav_type_row js-tab-nav">
+      {% for item in [
+        { id: '12', name: 'Ортодонтия' },
+        { id: '13', name: 'Хирургия и имплантология' },
+        { id: '14', name: 'Терапия' },
+        { id: '15', name: 'Ортопедия' },
+        { id: '16', name: 'Детская стоматология' }
+      ] %}
+      <button
+        class="btn-toggler js-tabs-link"
+        data-action="pricelist"
+        data-id="{{ item.id }}"
+        data-pane="price-tab-{{ item.id }}"
+        type="button"
+      >
+        {{ item.name }}
+      </button>
+      {% endfor %}
+    </div>
+    <div class="tab-content js-tab-content"></div>
+    <div class="disclaimer">Цены примерные и не являются офертой. Уточняйте по телефону.</div>
+  </div>
+
+  <div class="section section_bg_alt js-testimonials-list">
+    <div class="container">
+      <div class="section-title section-title_mb_md">Отзывы наших пациентов</div>
+      <div class="tab-nav is-hidden js-tab-nav">
+        <button class="btn-toggler js-tabs-link is-active" data-pane="testimonial-tab-12" data-action="testimonials" data-id="12" type="button"></button>
+      </div>
+      <div class="tab-content js-tab-content" data-href="testimonials"></div>
+    </div>
+  </div>
+
+  <div class="section section_bg_alt js-example-tabs">
+    <div class="container">
+      <div class="section-title section-title_mb_none">Примеры работ</div>
+      <div class="section-desc">Результаты лечения: сравнение «до» и «после» и краткое описание работы. Часть фотографий заменена заглушками.</div>
+      <div class="tab-nav tab-nav_type_row js-tab-nav">
+        {% for item in [
+          { id: '12', name: 'Лечение зубов (терапия)' },
+          { id: '13', name: 'Протезирование зубов' },
+          { id: '14', name: 'Исправление прикуса' },
+          { id: '15', name: 'Имплантация' },
+          { id: '16', name: 'Детская стоматология' }
+        ] %}
+          <button
+            class="btn-toggler btn-toggler_bg_dark js-tabs-link"
+            data-action="examples?spec_id=48"
+            data-id="{{ item.id }}"
+            data-pane="examples-tab-{{ item.id }}"
+            type="button"
+          >
+            {{ item.name }}
+          </button>
+        {% endfor %}
+      </div>
+      <div class="tab-content js-tab-content"></div>
+    </div>
+  </div>
+
+  <div class="section section_bg_alt">
+    <div class="container">
+        <div class="section-title">Блок с карточками</div>
+        <div class="features-wrapper features-wrapper_type_grid">
+          <div class="feature feature_type_card">
+            <div class="feature__icon feature__icon_rounded"><img class="img-fluid" src="src/assets/images/serv-2.png" alt="" /></div>
+            <div class="feature__wrapper">
+              <div class="feature__title">Кариозное пятно</div>
+              <div class="feature__desc">Возникает на молочных зубах вскоре после их формирования. Развивается очень быстро и в короткое время разрушает поверхность зубов.</div>
+            </div>
+          </div>
+          <div class="feature feature_type_card">
+            <div class="feature__icon feature__icon_rounded"><img class="img-fluid" src="src/assets/images/serv-2.png" alt="" /></div>
+            <div class="feature__wrapper">
+              <div class="feature__title">Ранний кариес</div>
+              <div class="feature__desc">Возникает на молочных зубах вскоре после их формирования. Развивается очень быстро и в короткое время разрушает поверхность зубов.</div>
+            </div>
+          </div>
+          <div class="feature feature_type_card">
+            <div class="feature__icon feature__icon_rounded"><img class="img-fluid" src="src/assets/images/serv-2.png" alt="" /></div>
+            <div class="feature__wrapper">
+              <div class="feature__title">Острый кариес</div>
+              <div class="feature__desc">Чаще всего появляется у молодых людей. Имеет яркий цвет и мягкую консистенцию.</div>
+            </div>
+          </div>
+          <div class="feature feature_type_card">
+            <div class="feature__icon feature__icon_rounded"><img class="img-fluid" src="src/assets/images/serv-2.png" alt="" /></div>
+            <div class="feature__wrapper">
+              <div class="feature__title">Хронический кариес</div>
+              <div class="feature__desc">Возникает в основном у взрослых и пожилых людей, действует медленнее, чем острый кариес. Имеет темный цвет и твердую консистенцию.</div>
+            </div>
+          </div>
+        </div>
+    </div>
+  </div>
 <div class="wrapper__inner">
 {#
   <nav class="pathway">
@@ -135,156 +353,38 @@
     </div>
   </div>
  #}
-  <div class="promo">
-    <div class="promo__slides swiper js-slides">
-      <div class="swiper-wrapper">
-      {% for item in [1,2,3,4] %}
-        <div class="promo__item swiper-slide">
-          <img class="promo__img" src="https://usovyhome-del.github.io/img/hero/hero-1-clinic.jpg" alt="" />
-          <div class="promo__bg">
-            <div class="tree tree-section">{# // TODO: настроить размещение дерева #}</div>
-          </div>
-          <div class="promo__wrapper">
-            <div class="promo__row container">
-              <div class="promo__content">
-                <div class="promo__subtitle">Стоматология ВТВ</div>
-                <div class="promo__intro">
-                  <span class="promo__intro-value">20</span>
-                  <span class="promo__intro-desc">лет<br />истории</span>
-                </div>
-                <div class="promo__title">Ваша улыбка —<span>наша история</span></div>
-                <div class="promo__desc"><p>Многолетний опыт и забота о каждом пациенте</p></div>
-                <div class="promo__actions">
-                  <button class="promo__btn btn btn-primary btn-lg js-modal-btn" data-target="form" type="button">Записаться на сайте</button>
-                  <button class="promo__btn btn btn-bordered btn-inverted btn-lg" type="button">Посмотреть цены</button>
-                </div>
-              </div>
-              <div class="promo__meta">
-                <span class="promo__meta-caption">Стоматология ВТВ</span>
-                <span>м. Тушинская, Волоколамское ш., 94</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      {% endfor %}
-      </div>
-    </div>
-  </div>
-
-    <div class="section content content_offset_px content_type_col">
-      <h1>Почему нам доверяют поколения пациентов:</h1>
-      <p>Кариес зубов является очень распространенной болезнью. Он заключается в деминерализации и распаде твердых тканей зуба. Требует соответствующего лечения, а если такие действия не будут приняты, может распространяться и достигать даже внутренних частей зуба, вызывая их полное разрушение.</p>
-      <p>В зависимости от места, в котором он возникает, и от его течения можно выделить несколько видов кариеса.</p>
-      <ul>
-        <li>Клиника с 20-летней историей</li>
-        <li>Врачи работают в ВТВ долгие годы</li>
-        <li>Спокойная семейная атмосфера</li>
-        <li>Индивидуальный подход без спешки</li>
-        <li>Понятные рекомендации и план лечения</li>
-        <li>Удобное расположение в Москве</li>
-      </ul>
-
-      <div class="section">
-        <nav class="pagination">
-          <a class="pagination__btn" href="akczii/">1</a>
-
-          <div class="pagination__wrapper">
-            <span class="pagination__item pagination__item_type_current">1</span>
-            <a class="pagination__item" href="akczii/?page=2">2</a>
-            <a class="pagination__item" href="akczii/?page=3">3</a>
-            <a class="pagination__item" href="akczii/?page=4">4</a>
-            <a class="pagination__item" href="akczii/?page=5">5</a>
-            <a class="pagination__item" href="akczii/?page=3">3</a>
-          </div>
-        </nav>
-      </div>
-    </div>
-
 
 <div style="display:none;">
+  <div class="section container">
+    <nav class="pagination">
+      <a class="pagination__btn" href="akczii/">1</a>
+      <div class="pagination__wrapper">
+        <span class="pagination__item pagination__item_type_current">1</span>
+        <a class="pagination__item" href="akczii/?page=2">2</a>
+        <a class="pagination__item" href="akczii/?page=3">3</a>
+        <a class="pagination__item" href="akczii/?page=4">4</a>
+        <a class="pagination__item" href="akczii/?page=5">5</a>
+        <a class="pagination__item" href="akczii/?page=3">3</a>
+      </div>
+    </nav>
+  </div>
+
     <div class="section">
       <blockquote class="blockquote">
         <img src="src/assets/icons/blockquote-icon.svg" alt="" />
         Не ждите пока кариес перерастет в пульпит и Вам будут лечить каналы. Намного легче и дешевле купировать кариес на стадии черной точки, не дожидаясь боли. Если при ежегодном осмотре врач находит у вас начальный кариес, нужно сразу его лечить. Для примера: лечение жевательного зуба в стадии кариозного пятна обойдется вам в 4 700 руб, а лечение пульпита этого же зуба в 14 000 руб.
       </blockquote>
     </div>
+</div>
 
-    <div class="section">
-      <div class="section-card">
-        <div class="section-intro">
-          <div class="section-title">Записаться на приём</div>
-          <div class="section-desc">Если вы хотите записаться на прием или у Вас остались вопросы</div>
-        </div>
-        <div class="section-card__wrapper">
-          <a class="readmore-link readmore-link_fs_lg" href="#">+7 (495) 491-93-41</a>
-          <button class="btn btn-primary js-modal-btn btn-md" type="button">Записаться на сайте</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-intro">
-        <div class="section-title">Блок с карточками</div>
-        <div class="section-desc">Это блок с карточками с белым фотом, иконками, заголовком, подзхаголовком и текстом.</div>
-      </div>
-      <div class="features-wrapper features-wrapper_type_grid">
-        <div class="feature feature_type_card">
-          <div class="feature__icon feature__icon_rounded"><img class="img-fluid" src="src/assets/images/serv-2.png" alt="" /></div>
-          <div class="feature__wrapper">
-            <div class="feature__title">Ранний кариес</div>
-            <div class="feature__desc">Возникает на молочных зубах вскоре после их формирования. Развивается очень быстро и в короткое время разрушает поверхность зубов.</div>
-          </div>
-        </div>
-        <div class="feature feature_type_card">
-          <div class="feature__icon feature__icon_rounded"><img class="img-fluid" src="src/assets/images/serv-2.png" alt="" /></div>
-          <div class="feature__wrapper">
-            <div class="feature__title">Острый кариес</div>
-            <div class="feature__desc">Чаще всего появляется у молодых людей. Имеет яркий цвет и мягкую консистенцию.</div>
-          </div>
-        </div>
-        <div class="feature feature_type_card">
-          <div class="feature__icon feature__icon_rounded"><img class="img-fluid" src="src/assets/images/serv-2.png" alt="" /></div>
-          <div class="feature__wrapper">
-            <div class="feature__title">Хронический кариес</div>
-            <div class="feature__desc">Возникает в основном у взрослых и пожилых людей, действует медленнее, чем острый кариес. Имеет темный цвет и твердую консистенцию.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    {% set cards = [
-      {
-        title: 'Лечение',
-        desc: 'Терапия. Лечение кариеса и его осложнений: пульпита, периодонтита',
-      },
-      {
-        title: 'Детская стоматология',
-        desc: 'Лечение зубов детям любого возраста',
-      },
-      {
-        title: 'Протезирование',
-        desc: 'Ортопедия. Съемное и несъемное протезирование. На своих зубах и на имплантах.',
-      },
-      {
-        title: 'Исправление прикуса',
-        desc: 'Ортодонтия. Коррекция прикуса взрослым и детям.',
-      },
-      {
-        title: 'Хирургия и имплантация',
-        desc: 'Все виды имплантации: от одиночных имплантов до восстановления полностью беззубой челюсти. Удаление зубов любой сложности.',
-      },
-      {
-        title: 'Профилактика',
-        desc: 'Все мероприятия для профилактики: профилактические осмотры, профессиональная гигиена полости рта и отбеливание.',
-      }
-    ] %}
-    <div class="section">
-      <div class="section-title">Услуги</div>
+  <div class="section container">
+      <div class="section-title section-title_mb_none">Услуги</div>
+      <div class="section-desc">Выберите направление, чтобы узнать подробнее и посмотреть стоимость</div>
       <div class="cards-wrapper cards-wrapper_type_grid">
         {% for item in cards %}
         <div class="card card_type_row">
           <a class="card__media" href="#"><img class="img-fluid" src="src/assets/images/serv-{{ loop.index }}.png" alt="" /></a>
-          <a class="card__title" href="#">{{ item.title }}</a>
+          <a class="card__title card__title_type_link" href="#">{{ item.title }}</a>
           <div class="card__list">
             <a class="card__list-item" href="#">Лечение кариеса</a>
             <a class="card__list-item" href="#">Лечение кист зубов</a>
@@ -293,23 +393,9 @@
         </div>
         {% endfor %}
       </div>
-    </div>
+  </div>
 
-    <div class="section">
-      <div class="section-title">Услуги</div>
-      <div class="cards-wrapper">
-        {% for item in cards %}
-        <div class="card">
-          <div class="card__header">
-            <div class="card__media"><img class="img-fluid" src="src/assets/images/serv-{{ loop.index }}.png" alt="" /></div>
-            <a class="card__title card__title_type_link" href="#">{{ item.title }}</a>
-          </div>
-          <div class="card__desc">{{ item.desc }}</div>
-        </div>
-        {% endfor %}
-      </div>
-    </div>
-
+<div style="display:none;">
     <div class="section section_type_row">
       <div class="section__wrapper">
         <div class="section-title">Стоматология ВТВ</div>
@@ -444,66 +530,6 @@
         </div>
       {% endfor %}
       </div>
-
-      <div class="container js-team-tabs">
-        <div class="tab-nav tab-nav_type_row js-tab-nav">
-          {% for item in [
-            { id: '12', name: 'Терапевты' },
-            { id: '13', name: 'Детские стоматологи' },
-            { id: '14', name: 'Ортопеды' },
-            { id: '15', name: 'Ортодонты' },
-            { id: '16', name: 'Хирурги-имплантологи' }
-          ] %}
-          <button
-            class="btn-toggler btn-toggler_bg_dark js-tabs-link"
-            data-pane="team-tab-{{ item.id }}"
-            data-action="team"
-            data-id="{{ item.id }}"
-            type="button"
-          >
-            {{ item.name }}
-          </button>
-          {% endfor %}
-        </div>
-        <div class="tab-content js-tab-content"></div>
-      </div>
-    </div>
-
-    <div class="section section_bg_alt js-testimonials-list">
-      <div class="container">
-        <div class="section-title section-title_mb_md">Отзывы наших пацентов</div>
-        <div class="tab-nav is-hidden js-tab-nav">
-          <button class="btn-toggler js-tabs-link is-active" data-pane="testimonial-tab-12" data-action="testimonials" data-id="12" type="button"></button>
-        </div>
-        <div class="tab-content js-tab-content" data-href="testimonials"></div>
-      </div>
-    </div>
-
-    <div class="section section_bg_alt js-example-tabs">
-      <div class="container">
-        <div class="section-title section-title_mb_none">Примеры работ</div>
-        <div class="section-desc">Результаты лечения: сравнение «до» и «после» и краткое описание работы. Часть фотографий заменена заглушками.</div>
-        <div class="tab-nav tab-nav_type_row js-tab-nav">
-          {% for item in [
-            { id: '12', name: 'Лечение зубов (терапия)' },
-            { id: '13', name: 'Протезирование зубов' },
-            { id: '14', name: 'Исправление прикуса' },
-            { id: '15', name: 'Имплантация' },
-            { id: '16', name: 'Детская стоматология' }
-          ] %}
-            <button
-              class="btn-toggler btn-toggler_bg_dark js-tabs-link"
-              data-action="examples?spec_id=48"
-              data-id="{{ item.id }}"
-              data-pane="examples-tab-{{ item.id }}"
-              type="button"
-            >
-              {{ item.name }}
-            </button>
-          {% endfor %}
-        </div>
-        <div class="tab-content js-tab-content"></div>
-      </div>
     </div>
 
     <div class="section container">
@@ -528,47 +554,6 @@
       </div>
     </div>
 
-    <div class="section container js-price-tabs">
-      <div class="section-title section-title_mb_none">Стоимость</div>
-      <div class="section-desc">Ориентировочные цены. Точную стоимость врач назовёт после осмотра.</div>
-        <div class="tab-nav tab-nav_type_row js-tab-nav">
-          {% for item in [
-            { id: '12', name: 'Ортодонтия' },
-            { id: '13', name: 'Хирургия и имплантология' },
-            { id: '14', name: 'Терапия' },
-            { id: '15', name: 'Ортопедия' },
-            { id: '16', name: 'Детская стоматология' }
-          ] %}
-            <button
-              class="btn-toggler js-tabs-link"
-              data-action="pricelist"
-              data-id="{{ item.id }}"
-              data-pane="price-tab-{{ item.id }}"
-              type="button"
-            >
-              {{ item.name }}
-            </button>
-          {% endfor %}
-        </div>
-        <div class="tab-content js-tab-content">
-          {#
-          <div class="tab-pane js-tabs-pane is-active" data-id="price-tab-1">
-            <div class="price">
-              {% for item in [1,2,3,4,5,6] %}
-              <div class="price__row">
-                Средний кариес (без пломбировки каналов)
-                <div class="price__row-value">от 6050 руб.</div>
-              </div>
-              {% endfor %}
-            </div>
-          </div>
-          #}
-        </div>
-        <div class="disclaimer">Цены примерные и не являются офертой. Уточняйте по телефону.</div>
-    </div>
-
-    <div class="js-gallery-wrapper"></div>
-
     </div>
     {#
     <div class="section section_bg_white">
@@ -588,6 +573,20 @@
   </div>
 </div>
 </div>
+
+  <div class="js-gallery-wrapper"></div>
+
+  <div class="section container">
+    <div class="section-card">
+      <div class="section-intro">
+        <div class="section-title">Записаться на приём</div>
+        <div class="section-desc">Оставьте заявку, и администратор свяжется с вами, чтобы подобрать удобное время.</div>
+      </div>
+      <div class="section-card__wrapper">
+        form
+      </div>
+    </div>
+  </div>
 
 <footer class="footer">
   <div class="footer_wrapper container">

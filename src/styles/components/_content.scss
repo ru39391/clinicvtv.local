@@ -1,8 +1,8 @@
 @use "../utils/helpers" as *;
 
 .content {
-  h1 {
-    margin-bottom: 30px;
+  h1, h2, h3 {
+    margin-bottom: .5em;
   }
 
   p, ul, ol {
@@ -21,22 +21,53 @@
     list-style: decimal;
   }
 
-  p, li {
-    @include fs-lh(var(--font-size-xs),var(--line-height-sm));
-    font-weight: var(--fw-light);
-
-    @media #{$breakpoint-up-sm} {
-      @include fs-lh(var(--font-size-body),var(--line-height-body));
-      font-weight: var(--fw-normal);
-    }
-  }
-
   li {
     list-style-position: inside;
   }
 
-  &.content_type_col {
-    max-width: 735px;
+  &.content_type_grid  {
+    @extend %d-flex-column;
+    gap: 32px;
+
+    @media #{$breakpoint-up-md} {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      align-items: center;
+      gap: 40px;
+    }
+
+    ul {
+      @extend %d-flex-column;
+      gap: 12px;
+      list-style: none;
+
+      li {
+        @include before;
+        border-radius: 14px;
+        padding: 14px 18px 14px 48px;
+        box-shadow: var(--shadow);
+        background-color: var(--color-white);
+        transition: transform .25s, box-shadow .25s;
+
+        &:hover {
+          transform: translateX(6px);
+          box-shadow: 0 10px 26px rgba(15,53,87,.14);
+        }
+
+        &:before {
+          @extend %d-flex-centered;
+          @include wh(22px);
+          @include pos(50%,16px);
+          content: "✓";
+          font-size: .8rem;
+          font-weight: 700;
+          border-radius: 50%;
+          color: var(--color-white);
+          background-color: var(--blue);
+          transform: translateY(-50%);
+        }
+      }
+    }
   }
 
   &.content_type_columned {
