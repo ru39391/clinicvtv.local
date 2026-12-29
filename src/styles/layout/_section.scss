@@ -16,10 +16,8 @@
     }
   }
 
-  &.section_offset_md {
-    @media #{$breakpoint-up-md} {
-      //@include py(30px);
-    }
+  &.section_border_top {
+    @include border(1px 0 0,var(--line));
   }
 
   &.section_pb_none {
@@ -268,15 +266,6 @@
   }
 
   &.section-desc_type_plain {
-    @include mx(0);
-    max-width: unset;
-    text-align: left;
-    font-family: var(--font-family-body);
-
-    @media #{$breakpoint-up-md} {
-      @include fs-lh(var(--font-size-body),var(--line-height-body));
-      font-weight: var(--fw-normal);
-    }
   }
 }
 
@@ -298,15 +287,13 @@
 }
 
 .section-card {
-	display: grid;
-	grid-template-columns: repeat(2,1fr);
-	gap: 40px;
-	align-items: center;
-
-  @media #{$breakpoint-up-sm} {
-  }
+  @extend %d-flex-column;
+	gap: 22px;
 
   @media #{$breakpoint-up-md} {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+	  gap: 40px;
   }
 
   .section-intro {
@@ -314,41 +301,10 @@
   }
 
   .section-title {
-    @include px(20px);
-    text-align: center;
-
-    @media #{$breakpoint-up-sm} {
-      @include px(0);
-      text-align: left;
-    }
+    text-align: left;
   }
 
   .section-desc {
-    max-width: unset;
-    text-align: center;
-
-    @media #{$breakpoint-up-sm} {
-      text-align: left;
-    }
-
-    @media #{$breakpoint-up-md} {
-      @include mx(0);
-      @include fs-lh(var(--font-size-body),var(--line-height-body));
-      font-family: var(--font-family-body);
-      font-weight: var(--fw-normal);
-    }
-  }
-}
-
-.section-card__wrapper {
-  @extend %d-flex-column;
-  gap: 10px 0;
-  align-items: center;
-
-  @media #{$breakpoint-up-lg} {
-    gap: 10px;
-    flex-grow: 1;
-    flex-direction: row;
-    justify-content: space-between;
+    text-align: left;
   }
 }

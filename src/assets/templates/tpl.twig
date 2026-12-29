@@ -28,7 +28,7 @@
       <div class="header__social">
         <div class="social social_hidden">
           <a class="social__item" href="#"><img src="src/assets/icons/max-icon.svg" alt="" /></a>
-          <button class="btn btn-primary btn-shadow btn-sm js-modal-btn" type="button">Записаться</button>
+          <button class="btn btn-primary btn-sm js-modal-btn" type="button">Записаться</button>
         </div>
         <button class="nav-toggler js-nav-toggler" data-target="js-nav" type="button" aria-expanded="true" aria-controls="nav-wrapper" aria-label="Открыть меню">
           <span class="nav-toggler__show-icon"><img class="icon-fluid" src="src/assets/icons/nav-icon.svg" alt="" /></span>
@@ -217,6 +217,107 @@
         {% endfor %}
       </div>
       <div class="tab-content js-tab-content"></div>
+    </div>
+  </div>
+
+  <div class="js-gallery-wrapper"></div>
+
+  <div class="section section_border_top">
+    <div class="section-card container">
+      <div class="section-intro">
+        <div class="section-title">Записаться на приём</div>
+        <div class="section-desc">Оставьте заявку, и администратор свяжется с вами, чтобы подобрать удобное время.</div>
+      </div>
+      <div class="section-card__wrapper">
+        <form class="form form_bg_white js-form-content" data-ym="" data-action="/feedback">
+          <fieldset class="form__fieldset">
+            <div class="form__item is-hidden js-input-holder">
+              <input
+                class="js-input-title js-input-field js-input-type-default"
+                name="form"
+                value="Записаться в подвале"
+                type="hidden"
+                data-name="form"
+              />
+            </div>
+            <div class="form__item is-hidden js-input-holder">
+              <input
+                class="js-input-field"
+                name="pageId"
+                value="16"
+                type="hidden"
+                data-name="pageId"
+              />
+            </div>
+            <div class="form__item is-hidden js-input-holder">
+              <input
+                class="js-input-field"
+                name="pagetitle"
+                value="Заголовок страницы"
+                type="hidden"
+                data-name="pagetitle"
+              />
+            </div>
+            <div class="form__item js-input-holder">
+              <label class="form__label">Телефон</label>
+              <input
+                class="form__field js-input-field js-input-type-phone"
+                data-name="phone"
+                name="phone"
+                value=""
+                type="tel"
+                placeholder="+7 (999) 999-99-99"
+              />
+              <span class="form-error js-error-message"></span>
+            </div>
+            <div class="form__item js-input-holder">
+              <label class="form__label">Ваше имя</label>
+              <input
+                class="form__field js-input-field js-input-type-default"
+                data-name="name"
+                name="name"
+                value=""
+                type="text"
+                placeholder="Ваше имя"
+              />
+              <span class="form-error js-error-message"></span>
+            </div>
+            <div class="form__item form__item_width_full js-input-holder">
+              <label class="form__label">Направление</label>
+              <select
+                class="form__select js-input-select"
+                data-name="dept"
+                name="dept"
+              >
+                <option>Лечение</option>
+                <option>Детская стоматология</option>
+                <option>Протезирование</option>
+                <option>Исправление прикуса</option>
+                <option>Хирургия</option>
+                <option>Имплантация</option>
+                <option>Профилактика</option>
+              </select>
+            </div>
+          </fieldset>
+          <div class="form-toggler-row js-input-holder">
+            <input
+              id="feedback_confirm"
+              class="form-toggler js-input-checkbox js-checkbox-required"
+              type="checkbox"
+              checked
+            />
+            <label class="form-toggler-label form__label" for="feedback_confirm">
+              <span class="form-toggler-icon"><img src="src/assets/icons/checked-icon.svg" alt="" /></span>
+              <span>Даю согласие на <a class="td-underline" href="politika-konfidenczialnosti" target="_blank">обработку персональных данных</a></span>
+            </label>
+            <span class="form-error js-error-message">Примите соглашение на обработку персональных данных</span>
+          </div>
+          <button class="btn btn-md btn-primary js-form-submit" type="submit">Отправить</button>
+          <div class="form-title form-title_type_error js-form-content-failure is-hidden" role="status" aria-live="polite">
+            Не удалось отправить сообщение, повторите попытку позже.
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -574,20 +675,6 @@
 </div>
 </div>
 
-  <div class="js-gallery-wrapper"></div>
-
-  <div class="section container">
-    <div class="section-card">
-      <div class="section-intro">
-        <div class="section-title">Записаться на приём</div>
-        <div class="section-desc">Оставьте заявку, и администратор свяжется с вами, чтобы подобрать удобное время.</div>
-      </div>
-      <div class="section-card__wrapper">
-        form
-      </div>
-    </div>
-  </div>
-
 <footer class="footer">
   <div class="footer_wrapper container">
     <div class="footer__logo">
@@ -619,7 +706,7 @@
         <div class="contacts__item">м. Тушинская, Волоколамское ш., 94</div>
       </div>
       <div class="social">
-        <button class="btn btn-primary btn-shadow btn-sm js-modal-btn" type="button">Записаться</button>
+        <button class="btn btn-primary btn-sm js-modal-btn" type="button">Записаться</button>
         <a class="social__item social__item_bordered" href="#"><img src="src/assets/icons/max-icon.svg" alt="" /></a>
       </div>
     </div>
