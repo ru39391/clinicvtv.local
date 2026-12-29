@@ -58,7 +58,7 @@
                 <div class="promo__title">Ваша улыбка —<span>наша история</span></div>
                 <div class="promo__desc"><p>Многолетний опыт и забота о каждом пациенте</p></div>
                 <div class="promo__actions">
-                  <button class="promo__btn btn btn-primary btn-lg js-modal-btn" data-target="form" type="button">Записаться на сайте</button>
+                  <button class="promo__btn btn btn-primary btn-lg js-nav-link" data-href="#form" type="button">Записаться на сайте</button>
                   <button class="promo__btn btn btn-bordered btn-inverted btn-lg" type="button">Посмотреть цены</button>
                 </div>
               </div>
@@ -74,7 +74,7 @@
     </div>
   </div>
 
-  <div class="section section_py_md content content_type_grid container">
+  <div class="section js-section section_py_md content content_type_grid container">
     <h1>Почему нам доверяют поколения пациентов:</h1>
     <ul>
       <li>Клиника с 20-летней историей</li>
@@ -116,20 +116,22 @@
         desc: 'Гигиена, фторирование, герметизация фиссур и отбеливание.',
       }
   ] %}
-  <div class="section container">
+  <div class="section wiggle-icon-holder js-section container">
+    <div class="section-intro-icon wiggle-icon"><img class="icon-fluid" src="src/assets/icons/branch-icon.svg" alt="" /></div>
     <div class="section-title">Услуги</div>
     <div class="cards-wrapper">
       {% for item in cards %}
-        <div class="card">
+        <div class="card wiggle-icon-holder">
           <div class="card__media"><img class="img-fluid" src="src/assets/images/serv-{{ loop.index }}.png" alt="" /></div>
           <a class="card__title" href="#">{{ item.title }}</a>
           <div class="card__desc">{{ item.desc }}</div>
+          <div class="card__icon wiggle-icon wiggle-icon_holder_card is-infinite"><img class="icon-fluid" src="src/assets/icons/leaf-icon.svg" alt="" /></div>
         </div>
       {% endfor %}
     </div>
   </div>
 
-  <div class="section section_bg_alt">
+  <div class="section js-section section_bg_alt">
     <div class="section-title section-title_mb_none">Наша команда</div>
     <div class="section-desc">Специалисты с опытом и вниманием к деталям</div>
 
@@ -157,7 +159,7 @@
     </div>
   </div>
 
-  <div class="section container js-price-tabs">
+  <div class="section js-section container js-price-tabs">
     <div class="section-title section-title_mb_none">Стоимость</div>
     <div class="section-desc">Ориентировочные цены. Точную стоимость врач назовёт после осмотра.</div>
     <div class="tab-nav tab-nav_type_row js-tab-nav">
@@ -183,7 +185,7 @@
     <div class="disclaimer">Цены примерные и не являются офертой. Уточняйте по телефону.</div>
   </div>
 
-  <div class="section section_bg_alt js-testimonials-list">
+  <div class="section js-section section_bg_alt js-testimonials-list">
     <div class="container">
       <div class="section-title section-title_mb_md">Отзывы наших пациентов</div>
       <div class="tab-nav is-hidden js-tab-nav">
@@ -193,7 +195,21 @@
     </div>
   </div>
 
-  <div class="section section_bg_alt js-example-tabs">
+<div class="section js-section section_type_row container">
+  <div class="section__aside">
+    <img class="section__img img-fluid" src="src/assets/images/section-img.png" alt="" />
+  </div>
+  <div class="section__wrapper section__wrapper_type_col">
+    <div class="content content_type_divider">
+      <h3>Слово главного врача</h3>
+      <h2>Заботимся о вашей улыбке более 10 лет</h2>
+      <p>Я — главный врач клиники «Стоматология ВТВ» уже более 10 лет. Я гарантирую: в наших клиниках вы получите своевременную и безопасную медицинскую помощь!</p>
+    </div>
+    <button class="btn btn-primary btn-md js-nav-link" type="button" data-href="#form">Записаться на приём</button>
+  </div>
+</div>
+
+  <div class="section js-section section_bg_alt js-example-tabs">
     <div class="container">
       <div class="section-title section-title_mb_none">Примеры работ</div>
       <div class="section-desc">Результаты лечения: сравнение «до» и «после» и краткое описание работы. Часть фотографий заменена заглушками.</div>
@@ -222,7 +238,7 @@
 
   <div class="js-gallery-wrapper"></div>
 
-  <div class="section section_border_top">
+  <div id="form" class="section js-section section_border_top">
     <div class="section-card container">
       <div class="section-intro">
         <div class="section-title">Записаться на приём</div>
@@ -321,7 +337,7 @@
     </div>
   </div>
 
-  <div class="section section_bg_alt">
+  <div class="section js-section section_bg_alt">
     <div class="container">
         <div class="section-title">Блок с карточками</div>
         <div class="features-wrapper features-wrapper_type_grid">
@@ -367,11 +383,11 @@
     <a class="pathway__item pathway__item_type_current" href="#">Лечение кариеса</a>
   </nav>
 
-  <section class="section content section_offset_md">
+  <section class="section js-section content section_offset_md">
     <h1>Контакты</h1>
   </section>
 
-  <div class="section section_pb_none section_type_row section_type_media section_ai_stretch section_dir_reverse">
+  <div class="section js-section section_pb_none section_type_row section_type_media section_ai_stretch section_dir_reverse">
     <div class="section__aside">
       <img class="section__img img-fluid" src="src/assets/images/section-img.png" alt="" />
     </div>
@@ -420,10 +436,10 @@
     </div>
   </div>
 
-  <div class="section section_pb_none section_type_start section_bg_white">
+  <div class="section js-section section_pb_none section_type_start section_bg_white">
     <div class="section-title section-title_mb_none">Наш адрес</div>
   </div>
-  <div class="section section_type_row section_ai_stretch section_type_end section_bg_white">
+  <div class="section js-section section_type_row section_ai_stretch section_type_end section_bg_white">
     <div class="section__wrapper">
       <div class="content">
         <p>Наш адрес: ООО “Стоматология ВТВ”<br />
@@ -456,7 +472,7 @@
  #}
 
 <div style="display:none;">
-  <div class="section container">
+  <div class="section js-section container">
     <nav class="pagination">
       <a class="pagination__btn" href="akczii/">1</a>
       <div class="pagination__wrapper">
@@ -478,7 +494,7 @@
     </div>
 </div>
 
-  <div class="section container">
+  <div class="section js-section container">
       <div class="section-title section-title_mb_none">Услуги</div>
       <div class="section-desc">Выберите направление, чтобы узнать подробнее и посмотреть стоимость</div>
       <div class="cards-wrapper cards-wrapper_type_grid">
@@ -497,7 +513,7 @@
   </div>
 
 <div style="display:none;">
-    <div class="section section_type_row">
+    <div class="section js-section section_type_row">
       <div class="section__wrapper">
         <div class="section-title">Стоматология ВТВ</div>
         <div class="content">
@@ -509,7 +525,7 @@
         <img class="section__img img-fluid" src="src/assets/images/section-img.png" alt="" />
       </div>
     </div>
-    <div class="section section_type_row section_dir_reverse">
+    <div class="section js-section section_type_row section_dir_reverse">
       <div class="section__wrapper">
         <div class="section-title">Стоматология ВТВ</div>
         <div class="content">
@@ -522,7 +538,7 @@
       </div>
     </div>
 
-    <div class="section section_bg_white">
+    <div class="section js-section section_bg_white">
       <div class="content">
         <p>Кариес приводит к образованию в зубах полостей, цель лечения заключается в тщательной очистке полости и ее заполнении. Эффективнее всего начать лечение в самом начале заболевания, когда кариес еще не развит и находится в первой стадии. Он затрагивает только эмаль и виден как пятно.</p>
         <p>Если лечение не предпринимается, кариес начинает развиваться, в таком случае необходимо механическое удаление этих изменений и восстановление удаленной части зуба. Если кариес затрагивает мягкие ткани, расположенные в зубе, может возникнуть необходимость лечения корневых каналов, удаление нерва.</p>
@@ -535,7 +551,7 @@
       </div>
     </div>
 
-    <div class="section section_bg_white section_type_row section_type_cols">
+    <div class="section js-section section_bg_white section_type_row section_type_cols">
       <div class="section__aside">
         <div class="section-title section-title_mb_md">Часто задаваемые вопросы</div>
         <div class="section-desc section-desc_type_plain">Собрали ответы на самые частые вопросы о лечении кариеса у взрослых и детей.</div>
@@ -573,7 +589,7 @@
       </div>
     </div>
 
-    <div class="section section_type_row section_type_cols">
+    <div class="section js-section section_type_row section_type_cols">
       <div class="section__aside">
         <div class="section-title section-title_mb_md">Полезно знать</div>
         <div class="section-desc section-desc_type_plain">Делимся рекомендациями врачей, новостями клиники и понятными ответами на частые вопросы пациентов.</div>
@@ -633,7 +649,7 @@
       </div>
     </div>
 
-    <div class="section container">
+    <div class="section js-section container">
       <div class="section-title">Почему пациенты выбирают нас</div>
       <div class="features-wrapper">
         <div class="feature">
@@ -657,7 +673,7 @@
 
     </div>
     {#
-    <div class="section section_bg_white">
+    <div class="section js-section section_bg_white">
       <div class="section-title">Наша галерея</div>
       <div class="swiper js-carousel" data-loop="1">
         <div class="gallery swiper-wrapper">
@@ -713,7 +729,7 @@
   </div>
 </footer>
 
-<div id="form" class="modal-overlay">
+<div class="modal-overlay">
     <div class="modal modal_type_plain">
         <div class="modal-wrapper">
             <button class="modal-close js-modal-close" type="button">×</button>

@@ -1,0 +1,58 @@
+@use "../utils/helpers" as *;
+
+.wiggle-icon-holder {
+  &:hover {
+    & > .wiggle-icon {
+      transform: scale(1) rotate(0);
+
+      .icon-fluid {
+        animation: vt-wiggle 1.2s ease-in-out;
+      }
+
+      &.is-infinite {
+        .icon-fluid {
+          animation: vt-wiggle 2.4s ease-in-out .5s infinite;
+        }
+      }
+    }
+  }
+}
+
+.wiggle-icon {
+  color: var(--tree-light);
+
+  &.wiggle-icon_holder_card {
+    @include wh(34px,24px);
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    transform: scale(0) rotate(-40deg);
+    transform-origin: 15% 100%;
+    transition: transform .5s cubic-bezier(.3,1.6,.5,1);
+
+    @media (hover: none) {
+      transform: none;
+    }
+  }
+
+  .icon-fluid {
+    transform-origin: 80% 0%;
+  }
+
+  @media (hover: none) {
+    opacity: .85;
+  }
+}
+
+@keyframes vt-wiggle {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-10deg);
+  }
+  75% {
+    transform: rotate(10deg);
+  }
+}

@@ -15,6 +15,7 @@
 
 .card {
   @extend %d-flex-column;
+  position: relative;
   padding: 28px 26px;
   border-radius: var(--radius);
   border: 1px solid var(--color-transp);

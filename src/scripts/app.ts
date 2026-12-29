@@ -10,6 +10,7 @@ import {
 } from './utils';
 import { handleCarousel, initSlides, slidesConfig } from './modules/slides';
 import { initGallery } from './modules/gallery';
+import { initNavHandler } from './modules/nav';
 import { showFormItems, submitForm } from './modules/forms';
 import Accordion from './modules/accordion';
 import ExampleTabsRenderer from './modules/example-tabs-renderer';
@@ -72,11 +73,12 @@ const initApp = () => {
   });
 
   initGallery();
+  initNavHandler('.js-nav-link');
   initSlides(slidesConfig);
   submitForm(modals);
 
   new Accordion();
-  new Section({ sel: '.js-gallery-wrapper' });
+  ['.js-gallery-wrapper', '.js-section'].forEach(sel => new Section({ sel }));
   new TabsRenderer<TTeamItemData>({
     ...tabsRendererConfig,
     tabsWrapper: document.querySelector('.js-team-tabs'),

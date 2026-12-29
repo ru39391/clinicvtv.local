@@ -2,12 +2,15 @@
 
 .content {
   h1, h2, h3 {
+    @extend %section-title;
     margin-bottom: .5em;
   }
 
-  p, ul, ol {
-    margin-bottom: 24px;
+  p {
+    margin-bottom: 1em;
+  }
 
+  ul, ol {
     &:last-child {
       margin-bottom: 0;
     }
@@ -23,6 +26,26 @@
 
   li {
     list-style-position: inside;
+  }
+
+  &.content_type_divider {
+    h2 {
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      font-weight: var(--fw-bold);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .6em;
+    }
+
+    p {
+      font-size: 1.08rem;
+      color: var(--muted);
+    }
   }
 
   &.content_type_grid  {

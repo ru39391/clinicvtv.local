@@ -28,8 +28,7 @@ export const handleCarousel = (item: HTMLElement): Swiper => {
     ...(dataset && { 768: setSwiperBreakpoints(dataset.smSlidesCounter) }),
     ...(dataset && { 992: setSwiperBreakpoints(dataset.mdSlidesCounter || dataset.slidesCounter) }),
     ...(dataset && { 1200: setSwiperBreakpoints(dataset.slidesCounter) })
-  };
-  console.log(item, breakpoints);
+  } as Record<number, SwiperOptions>;
 
   return new Swiper(item, {
     modules: [Pagination],

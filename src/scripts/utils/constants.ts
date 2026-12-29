@@ -49,4 +49,4 @@ export const STATE_MOD = {
   error: 'is-error',
   hidden: 'is-hidden',
   visible: 'is-visible',
-}
+};
