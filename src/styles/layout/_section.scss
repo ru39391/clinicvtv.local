@@ -7,15 +7,6 @@
     @include py(40px);
   }
 
-  &.section_margin_bottom {
-    @include py(0);
-    margin-bottom: 40px;
-
-    @media #{$breakpoint-up-md} {
-      margin-bottom: 50px;
-    }
-  }
-
   &.section_border_top {
     @include border(1px 0 0,var(--line));
   }
@@ -88,6 +79,8 @@
   }
 
   &.section_bg_alt {
+    overflow: hidden;
+    position: relative;
     background-color: var(--alt);
   }
 
@@ -199,6 +192,27 @@
     .section-intro-icon {
       animation: vt-pop .9s cubic-bezier(.3,1.4,.5,1) forwards;
     }
+  }
+}
+
+.section__bg {
+  @include pos(6%,-14%);
+  width: 80vw;
+	aspect-ratio: 1715/1820;
+	z-index: 0;
+  opacity: .22;
+  transition: transform .2s;
+	transform: translate3d(0, var(--py, 0px), 0) scaleX(-1);
+
+  @media #{$breakpoint-up-md} {
+    width: min(46vw, 560px);
+    opacity: .3;
+  }
+
+  &.section__bg_pos_right {
+    left: auto;
+    right: -14%;
+    transform: translate3d(0, var(--py, 0px), 0);
   }
 }
 

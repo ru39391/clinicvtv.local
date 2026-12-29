@@ -3,6 +3,19 @@
 .tree {
   pointer-events: none;
   color: var(--tree-light);
+
+  &.tree_type_animated {
+    .tree-bg {
+      -webkit-mask-image: linear-gradient(to top, #000 40%, transparent 60%);
+      mask-image: linear-gradient(to top, #000 40%, transparent 60%);
+      -webkit-mask-size: 100% 250%;
+      mask-size: 100% 250%;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: 0 0;
+      mask-position: 0 0;
+    }
+  }
 }
 
 .tree-section {
@@ -29,21 +42,11 @@
   display: block;
   fill: currentColor;
   overflow: visible;
-
-  &.tree-bg_animated {
-    -webkit-mask-image: linear-gradient(to top, #000 40%, transparent 60%);
-    mask-image: linear-gradient(to top, #000 40%, transparent 60%);
-    -webkit-mask-size: 100% 250%;
-    mask-size: 100% 250%;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-position: 0 0;
-    mask-position: 0 0;
-  }
 }
 
+.is-visible,
 [class*="active"] {
-  .tree-bg_animated {
+  .tree_type_animated {
     -webkit-mask-position: 0 100%;
     mask-position: 0 100%;
     transition:

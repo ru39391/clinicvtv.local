@@ -1,9 +1,12 @@
 import { STATE_MOD } from '../utils/constants';
 import type { TSectionOptions } from '../utils/types';
 
+type TSectionBg = { item: HTMLElement | null; idx: number };
+
 class Section {
   classMod: string = STATE_MOD.visible;
   sectionsList: HTMLElement[] = [];
+  sectionsBgList: TSectionBg[] = [];
   activeSectionsList: HTMLElement[] = [];
 
   constructor(options: TSectionOptions) {
@@ -18,6 +21,11 @@ class Section {
     if (!this.sectionsList.length) {
       return;
     }
+
+    this.sectionsBgList = this.sectionsList.map((section, index) => ({
+      item: section.querySelector('.js-section-bg'),
+      idx: index
+    }));
 
     this.bindEvents();
   }
@@ -39,12 +47,27 @@ class Section {
     }
   }
 
+  handleBgSection({ item, idx }: TSectionBg) {
+    if(!item) return;
+
+    const section = this.sectionsList[idx];
+    const { bottom, top, height } = section.getBoundingClientRect();
+    const H = window.innerHeight;
+
+    if (bottom > 0 && top < H) section.style.setProperty("--py", ((top + height / 2 - H / 2) * -0.12).toFixed(1) + "px");
+  }
+
   handleSectionsList() {
-    this.sectionsList.forEach(item => this.handleSection(item))
+    this.sectionsList.forEach(item => this.handleSection(item));
+    this.sectionsBgList.forEach(item => this.handleBgSection(item));
   }
 
   bindEvents() {
-    window.addEventListener('scroll', (this.handleSectionsList as EventListener).bind(this));
+    const onScroll = () => {
+      window.requestAnimationFrame(this.handleSectionsList.bind(this));
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
   }
 }
 

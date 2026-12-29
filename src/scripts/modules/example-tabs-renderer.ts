@@ -1,5 +1,5 @@
 import TabsRenderer, { type TExtTabsOptions } from './tabs-renderer';
-import Utils, { STATE_MOD, type TCommonData, type TResponseData } from '../utils';
+import Utils, { type TCommonData, type TResponseData } from '../utils';
 // @ts-ignore
 import { Template } from 'twig';
 

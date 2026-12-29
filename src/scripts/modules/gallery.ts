@@ -81,7 +81,7 @@ export const initGallery = async () => {
 
   galleryWrapper.append(gallerySection || '');
 
-  const carousel = galleryWrapper.querySelector(slidesConfig.carouselSel);
+  const carousel = galleryWrapper.querySelector(slidesConfig.carouselSel) as HTMLElement;
 
-  if(carousel) handleCarousel(slidesConfig.carouselSel);
+  if(carousel) handleCarousel(carousel);
 };
