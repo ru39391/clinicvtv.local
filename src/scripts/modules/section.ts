@@ -41,8 +41,10 @@ class Section {
 
   handleSection(item: HTMLElement) {
     const { top, bottom } = item.getBoundingClientRect() as DOMRect;
+    const isLastItem = this.sectionsList.indexOf(item) === this.sectionsList.length - 1;
+    const isPageBottom = Math.ceil(window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight;
 
-    if (top <= window.innerHeight / 2 && bottom >= 0) {
+    if ((top <= window.innerHeight / 2 && bottom >= 0) || (isLastItem && isPageBottom)) {
       this.setActiveSection(item);
     }
   }

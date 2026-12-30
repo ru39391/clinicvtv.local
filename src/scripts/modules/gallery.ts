@@ -1,5 +1,4 @@
 import Utils, { apiHandler } from '../utils';
-import { handleCarousel, slidesConfig } from './slides';
 // @ts-ignore
 import { Template } from 'twig';
 
@@ -25,15 +24,13 @@ const renderPicsList = (
     return null;
   }
 
-  const section = Utils.parseData({
+  const carouselWrapper = Utils.parseData({
     data: {},
     tpl: wrapperTpl,
-    rowSel: '.js-gallery-section'
+    rowSel: '.js-carousel-wrapper'
   }) as HTMLElement;
 
-  if(!section) return null;
-
-  const carouselWrapper = section?.querySelector('.js-carousel-wrapper');
+  if(!carouselWrapper) return null;
 
   arr.forEach((data, index) => {
     const row = renderPicItem(data.pics, rowTpl, index);
@@ -59,13 +56,13 @@ const renderPicsList = (
     carouselWrapper?.append(row);
   });
 
-  return section as HTMLElement;
+  return carouselWrapper as HTMLElement;
 }
 
 export const initGallery = async () => {
-  const galleryWrapper = document.querySelector('.js-gallery-wrapper');
+  const gallerySection = document.querySelector('.js-gallery-section');
 
-  if(!galleryWrapper) {
+  if(!gallerySection) {
     return;
   }
 
@@ -77,11 +74,7 @@ export const initGallery = async () => {
     ]
   );
 
-  const gallerySection = renderPicsList(data, wrapperTpl, rowTpl);
+  const galleryWrapper = renderPicsList(data, wrapperTpl, rowTpl);
 
-  galleryWrapper.append(gallerySection || '');
-
-  const carousel = galleryWrapper.querySelector(slidesConfig.carouselSel) as HTMLElement;
-
-  if(carousel) handleCarousel(carousel);
+  gallerySection.append(galleryWrapper || '');
 };

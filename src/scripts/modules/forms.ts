@@ -5,7 +5,6 @@ import {
   INPUT_CLASSNAMES,
   ERROR_MESSAGES,
 } from "../utils/constants";
-import type { TModal } from '../modules/modal';
 import Utils from "../utils";
 
 /**
@@ -353,7 +352,7 @@ const handlePayload = (action: string, data: Record<string, string>): Record<str
 /**
  * Валидация и отправка формы
  */
-const submitForm = (modals: TModal) => {
+const submitForm = () => {
   let isSubmitting = false;
   const {
     form,
@@ -422,10 +421,6 @@ const submitForm = (modals: TModal) => {
         formContent?.classList.add(STATE_MOD.hidden);
         formSuccess?.classList.remove(STATE_MOD.hidden);
 
-        setTimeout(() => {
-          modals.hideModal(modals.modalOverlay);
-        }, 3000);
-
         if(ym) handleYMCounter(ym, String(goal));
       } else {
         console.error(message);
@@ -444,6 +439,7 @@ const submitForm = (modals: TModal) => {
 
 const showFormItems = (wrapper: HTMLElement) => {
   if(!wrapper) return;
+  console.log('showFormItems: ', wrapper);
 
   const {
     formHeader: formHeaderSel,

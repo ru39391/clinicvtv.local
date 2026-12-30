@@ -2,7 +2,6 @@
 import Twig, { Template } from 'twig';
 import {
   apiHandler,
-  FORM_SELECTORS,
   type TTeamItemData,
   type TPriceItemData,
   type TExampleItemData,
@@ -14,7 +13,6 @@ import { initNavHandler } from './modules/nav';
 import { showFormItems, submitForm } from './modules/forms';
 import Accordion from './modules/accordion';
 import ExampleTabsRenderer from './modules/example-tabs-renderer';
-import Modal from './modules/modal';
 import PriceTabsRenderer from './modules/price-tabs-renderer';
 import Section from './modules/section';
 import TestimonialTabsRenderer from './modules/testimonial-tabs-renderer';
@@ -46,17 +44,6 @@ const fetchTemplate = async (): Promise<Template | undefined> => {
 }
 
 const initApp = () => {
-  const modalsConfig = {
-    btnSel: '.js-modal-btn',
-    overlayClass: 'popup-overlay',
-    titleSel: FORM_SELECTORS.formTitle,
-    inputSel: FORM_SELECTORS.inputTitle,
-  };
-  const { btnSel, ...modalParams } = modalsConfig;
-  const modals = new Modal({
-    ...modalsConfig,
-    handleOpen: (item) => showFormItems(item)
-  });
   const tabsRendererConfig = {
     itemHolderSel: '.js-items-wrapper',
     itemSel: '.js-item',
@@ -65,6 +52,7 @@ const initApp = () => {
     itemFeatureTpl: 'team-item-feature'
   };
   const tabs = Array.from(document.querySelectorAll('.js-tabs'));
+  const navLinkSel = '.js-nav-link';
 
   tabs.forEach(wrapper => {
     new Tabs({
@@ -73,53 +61,47 @@ const initApp = () => {
   });
 
   initGallery();
-  initNavHandler('.js-nav-link');
+  initNavHandler({ sel: navLinkSel });
   initSlides(slidesConfig);
-  submitForm(modals);
+  submitForm();
 
   new Accordion();
   ['.js-gallery-wrapper', '.js-section'].forEach(sel => new Section({ sel }));
-  new TabsRenderer<TTeamItemData>({
-    ...tabsRendererConfig,
-    tabsWrapper: document.querySelector('.js-team-tabs'),
+  [{
+    tabsWrapper: document.querySelector('.js-team-tabs') as (HTMLElement | null),
     itemTpl: 'team-carousel-item',
-    paneTpl: 'team-carousel-wrapper',
-    fetchData: async <TTeamItemData>(
-      { action, id }: Record<'action' | 'id', string>
-    ) => await apiHandler.fetch<TTeamItemData[]>(`/${action}/${id}`),
-    handlePane: (pane) => {
-      const paneCarousel = pane.querySelector(slidesConfig.carouselSel) as HTMLElement;
-      const modalBtns = Array.from(pane.querySelectorAll(btnSel)) as HTMLElement[];
-      const modals = new Modal({
-        ...modalParams,
-        modalBtns,
-        handleOpen: (item) => showFormItems(item)
-      });
-
-      submitForm(modals);
-
-      if(paneCarousel) handleCarousel(paneCarousel);
-    }
-  });
-  new TabsRenderer<TTeamItemData>({
-    ...tabsRendererConfig,
-    tabsWrapper: document.querySelector('.js-team-grid'),
+    paneTpl: 'team-carousel-wrapper'
+  }, {
+    tabsWrapper: document.querySelector('.js-team-grid') as (HTMLElement | null),
     itemTpl: 'team-grid-item',
-    paneTpl: 'team-grid-wrapper',
-    isActiveTabUnset: true,
-    fetchData: async <TTeamItemData>(
-      { action, id }: Record<'action' | 'id', string>
-    ) => await apiHandler.fetch<TTeamItemData[]>(`/${action}/${id}`),
-    handlePane: (pane) => {
-      const modalBtns = Array.from(pane.querySelectorAll(btnSel)) as HTMLElement[];
-      const modals = new Modal({
-        ...modalParams,
-        modalBtns,
-        handleOpen: (item) => showFormItems(item)
-      });
+    paneTpl: 'team-grid-wrapper'
+  }].forEach(({ tabsWrapper, itemTpl, paneTpl }) => {
+    new TabsRenderer<TTeamItemData>({
+      ...tabsRendererConfig,
+      tabsWrapper,
+      itemTpl,
+      paneTpl,
+      fetchData: async <TTeamItemData>(
+        { action, id }: Record<'action' | 'id', string>
+      ) => await apiHandler.fetch<TTeamItemData[]>(`/${action}/${id}`),
+      handlePane: (pane) => {
+        const paneCarousel = pane.querySelector(slidesConfig.carouselSel) as HTMLElement;
+        const arr = Array.from(pane.querySelectorAll(navLinkSel)) as HTMLElement[];
+        const forms = arr.reduce(
+          (acc, { dataset }) => {
+            const item: HTMLElement | null = dataset?.href ? document.querySelector(dataset.href) : null;
 
-      submitForm(modals);
-    }
+            return item ? [...acc, item] : acc;
+          },
+          [] as HTMLElement[]
+        );
+
+        initNavHandler({ arr });
+        forms.forEach(form => showFormItems(form));
+
+        if(paneCarousel) handleCarousel(paneCarousel);
+      }
+    });
   });
   new PriceTabsRenderer<TPriceItemData>({
     ...tabsRendererConfig,

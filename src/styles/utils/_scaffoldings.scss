@@ -18,7 +18,7 @@ body {
   font-family: var(--font-family-body);
   color: var(--color-basic);
   background-color: var(--color-light-blue);
-  height: 100%;
+  min-height: 100vh;
 
   @media #{$breakpoint-up-sm} {
     font-size: var(--font-size-body);

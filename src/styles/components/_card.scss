@@ -135,10 +135,21 @@
   font-weight: var(--fw-bold);
   margin: 0 0 6px;
 
+  &:after {
+    @include wh(100%);
+    @include pos(0);
+    content: '';
+    z-index: 1;
+  }
+
   &.card__title_type_link {
     &:hover {
       text-decoration: underline;
       color: var(--blue);
+    }
+
+    &:after {
+      display: none;
     }
   }
 }

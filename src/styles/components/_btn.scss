@@ -67,6 +67,7 @@
 
   &:disabled {
     pointer-events: none;
+    border-color: var(--color-grey);
     background-color: var(--color-grey);
   }
 }

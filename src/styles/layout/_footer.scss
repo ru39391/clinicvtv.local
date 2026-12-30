@@ -17,18 +17,13 @@
     display: grid;
     gap: 0 32px;
     align-items: start;
-    grid-template-columns: 1fr 1fr 1.1fr 1.2fr;
+    grid-template-columns: 1.1fr 1fr 1fr 1.2fr;
   }
 }
 
 .footer__nav {
   @extend %d-flex-column;
-  max-width: 335px;
   gap: 10px 0;
-
-  &.footer__nav_type_copyright {
-    display: none;
-  }
 }
 
 .footer__nav-item {

@@ -120,6 +120,7 @@
 }
 
 .form__label {
+  position: relative;
   font-size: inherit;
   margin-bottom: 0;
 }
@@ -127,7 +128,7 @@
 .form-toggler-row {
   .form-error {
     left: 0;
-    top: -5px;
+    top: 0;
     padding: 0;
   }
 
@@ -190,12 +191,13 @@
 }
 
 .form-error {
-  @include pos(0,12px);
+  @include pos(100%,12px);
+  @include fs-lh(12px,1);
+  font-weight: var(--fw-normal);
   display: none;
-  padding: 4px 6px;
-  font-size: 12px;
+  padding: 2px;
+  pointer-events: none;
   animation: show 0.5s;
-  transform: translateY(-50%);
   color: var(--color-danger);
   background-color: var(--color-white);
 }

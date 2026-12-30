@@ -7,8 +7,23 @@
   &.social_hidden {
     display: none;
 
-    @media #{$breakpoint-up-xs} {
+    @media #{$breakpoint-up-sm} {
       display: flex;
+    }
+  }
+
+  &.social_dir_reverse {
+    flex-direction: row-reverse;
+  }
+
+  &.social_icons_bordered {
+    .social__item {
+      border: 2px solid var(--blue);
+
+      &:hover {
+        color: var(--color-white);
+        background-color: var(--blue-deep);
+      }
     }
   }
 }
@@ -28,14 +43,5 @@
     color: var(--blue);
     border-color: var(--blue);
     transform: translateY(-1px);
-  }
-
-  &.social__item_bordered {
-    border: 2px solid var(--blue);
-
-    &:hover {
-      color: var(--color-white);
-      background-color: var(--blue-deep);
-    }
   }
 }

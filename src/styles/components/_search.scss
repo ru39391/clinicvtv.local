@@ -96,7 +96,7 @@
     }
 
     .search-form__icon_type_hide {
-      display: block;
+      display: flex;
     }
   }
 }
@@ -111,10 +111,12 @@
 }
 
 .search-form__icon {
+  @extend %d-flex-column;
+  @extend %d-flex-centered;
   display: none;
   pointer-events: none;
 
   &.search-form__icon_type_show {
-    display: block;
+    display: flex;
   }
 }

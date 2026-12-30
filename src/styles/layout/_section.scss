@@ -284,6 +284,10 @@
   @extend %d-flex-column;
   margin-bottom: 40px;
 
+  &.is-hidden {
+    display: none;
+  }
+
   .section-title {
     margin-bottom: .5em;
   }

@@ -1,3 +1,5 @@
+type TNavHandlerOptions = { arr?: HTMLElement[]; sel?: string };
+
 const scrollToTarget = (target: HTMLElement) => {
   const { href } = target.dataset;
 
@@ -30,8 +32,9 @@ const scrollToTarget = (target: HTMLElement) => {
   requestAnimationFrame(handleAnimation);
 }
 
-const initNavHandler = (sel: string) => {
-  const navBtns = Array.from(document.querySelectorAll(sel)) as HTMLElement[];
+// TODO: настроить handleTargetForm для передачи src в формы
+const initNavHandler = ({ arr = [], sel }: TNavHandlerOptions) => {
+  const navBtns = !arr.length && sel ? Array.from(document.querySelectorAll(sel)) as HTMLElement[] : arr;
 
   if(!navBtns.length) {
     return;
